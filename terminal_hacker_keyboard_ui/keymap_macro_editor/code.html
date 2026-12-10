@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keymap &amp; Macro Editor — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Profile Bar -->
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to profiles" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Keymap &amp; Macro</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · USB-OTG / SSH</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="save-keymap-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85 active:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <span id="save-btn-text" data-design-text-token="label-lg">Save</span>
+        </button>
+      </header>
+
+      <!-- Profile Switcher Strip (4-col Swiss hairline grid) -->
+      <nav aria-label="Terminal profiles" class="grid grid-cols-4 border-b border-outline-variant bg-surface-container-lowest">
+        <button type="button" data-profile="ssh" class="profile-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">SSH</span>
+        </button>
+        <button type="button" data-profile="tmux" class="profile-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">TMUX</span>
+        </button>
+        <button type="button" data-profile="vim" class="profile-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">VIM</span>
+        </button>
+        <button type="button" data-profile="serial" class="profile-tab py-gutter-sm px-gutter-xs text-center bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">SERIAL</span>
+        </button>
+      </nav>
+
+      <!-- Main Inspector Area -->
+      <main class="flex flex-col gap-gutter-md p-gutter-lg">
+
+        <!-- Selected Key Slot Inspector Card -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="selected-key-badge" data-design-text-token="mono-md" class="px-gutter-sm py-gutter-2xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-md">M1</span>
+              <h2 id="selected-key-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Extra Slot 7</h2>
+            </div>
+            <span id="selected-key-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">BAR · POS 07</span>
+          </header>
+
+          <!-- Gesture Slot Tabs -->
+          <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Key gesture">
+            <button type="button" role="tab" aria-selected="true" data-gesture="tap" class="gesture-tab py-gutter-xs px-gutter-sm border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center transition-colors duration-key-tap">
+              <span data-design-text-token="mono-sm">TAP</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gesture="hold" class="gesture-tab py-gutter-xs px-gutter-sm border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+              <span data-design-text-token="mono-sm">HOLD</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gesture="swipe" class="gesture-tab py-gutter-xs px-gutter-sm bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+              <span data-design-text-token="mono-sm">SWIPE ↑</span>
+            </button>
+          </div>
+
+          <!-- Sequence / Macro Input -->
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Sequence / Macro</span>
+                <span id="recording-status" data-design-text-token="mono-sm" class="hidden font-mono text-mono-sm text-on-surface">REC: TAP KEYS BELOW</span>
+              </div>
+              <input id="sequence-input" type="text" value="Ctrl+B %" placeholder="e.g. \x1bb% or sudo !!" aria-describedby="input-field-text-1-hint" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Supports ANSI escapes (\x1b), chords, and Enter (\n)</span>
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Keycap Legend</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant inline-flex items-center">
+                  <span class="material-symbols-outlined text-[16px]">terminal</span>
+                </span>
+                <input id="legend-input" type="text" value="SPLIT" maxlength="6" placeholder="1-6 char label" class="w-full pl-9 pr-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+            </label>
+          </div>
+
+          <!-- Inspector Footer Actions -->
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="record-chord-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-surface-container text-on-surface font-body text-label-lg rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fiber_manual_record</span>
+              <span id="record-btn-label" data-design-text-token="label-lg">Record chord</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button id="reset-slot-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:border-primary">
+                <span data-design-text-token="label-lg">Reset</span>
+              </button>
+              <!-- COMPONENT: button-primary -->
+              <button id="apply-slot-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85">
+                <span data-design-text-token="label-lg">Apply</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Quick Terminal Presets -->
+        <section aria-label="Quick terminal presets" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">QUICK BINDINGS</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TAP TO FILL</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <!-- COMPONENT: chip-action -->
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-preset="Ctrl+B %" data-legend="SPLIT" class="preset-chip inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-container text-on-surface font-mono text-mono-sm rounded-none border border-outline-variant hover:border-primary hover:bg-surface-container-high">
+              <span data-design-text-token="mono-sm">Ctrl+B %</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-preset="sudo !!" data-legend="SUDO" class="preset-chip inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-container text-on-surface font-mono text-mono-sm rounded-none border border-outline-variant hover:border-primary hover:bg-surface-container-high">
+              <span data-design-text-token="mono-sm">sudo !!</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-preset="kubectl get po" data-legend="K8S" class="preset-chip inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-container text-on-surface font-mono text-mono-sm rounded-none border border-outline-variant hover:border-primary hover:bg-surface-container-high">
+              <span data-design-text-token="mono-sm">kubectl get po</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-preset="Ctrl+C" data-legend="^C" class="preset-chip inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-container text-on-surface font-mono text-mono-sm rounded-none border border-outline-variant hover:border-primary hover:bg-surface-container-high">
+              <span data-design-text-token="mono-sm">Ctrl+C</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-preset="| grep -rn " data-legend="GREP" class="preset-chip inline-flex items-center px-gutter-sm py-gutter-xs bg-surface-container text-on-surface font-mono text-mono-sm rounded-none border border-outline-variant hover:border-primary hover:bg-surface-container-high">
+              <span data-design-text-token="mono-sm">| grep -rn</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Anchored Bottom Live Keyboard Preview (Extra-Key Bar + Compact QWERTY) -->
+    <section aria-label="Interactive keyboard preview" class="bg-surface-container-lowest border-t border-outline-variant flex flex-col">
+      <div class="flex items-center justify-between px-gutter-sm py-gutter-xs border-b border-outline-variant bg-surface-container-low">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">LIVE PREVIEW · TAP KEY TO EDIT</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">5-ROW COMPACT</span>
+      </div>
+
+      <!-- Extra-Key Bar (7 terminal keys) -->
+      <div class="grid grid-cols-7 gap-gutter-xs p-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+        <button type="button" data-key="ESC" data-label="Escape" data-coords="BAR · POS 01" class="kbd-key h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">ESC</span>
+        </button>
+        <button type="button" data-key="TAB" data-label="Tab / Complete" data-coords="BAR · POS 02" class="kbd-key h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">TAB</span>
+        </button>
+        <button type="button" data-key="CTRL" data-label="Sticky Ctrl" data-coords="BAR · POS 03" class="kbd-key h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">CTRL</span>
+        </button>
+        <button type="button" data-key="ALT" data-label="Sticky Alt" data-coords="BAR · POS 04" class="kbd-key h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">ALT</span>
+        </button>
+        <button type="button" data-key="|" data-label="Pipe Operator" data-coords="BAR · POS 05" class="kbd-key h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-md rounded-none transition-colors duration-key-tap">
+          <span data-design-text-token="mono-md">|</span>
+        </button>
+        <button type="button" data-key="~" data-label="Home Tilde" data-coords="BAR · POS 06" class="kbd-key h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-md rounded-none transition-colors duration-key-tap">
+          <span data-design-text-token="mono-md">~</span>
+        </button>
+        <button type="button" id="slot-m1-btn" data-key="M1" data-label="Extra Slot 7" data-coords="BAR · POS 07" class="kbd-key h-9 flex items-center justify-center bg-inverse-surface text-inverse-on-surface border border-inverse-surface font-mono text-mono-sm rounded-none transition-colors duration-key-tap">
+          <span id="slot-m1-label" data-design-text-token="mono-sm">SPLIT</span>
+        </button>
+      </div>
+
+      <!-- Compact QWERTY Rows -->
+      <div class="flex flex-col gap-gutter-xs p-gutter-xs bg-surface-container-lowest pb-gutter-sm">
+        <!-- Row 1: Q W E R T Y U I O P -->
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" data-key="Q" data-label="Key [Q]" data-coords="ROW 1 · COL 01" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">1</span>
+            <span data-design-text-token="mono-md">q</span>
+          </button>
+          <button type="button" data-key="W" data-label="Key [W]" data-coords="ROW 1 · COL 02" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">2</span>
+            <span data-design-text-token="mono-md">w</span>
+          </button>
+          <button type="button" data-key="E" data-label="Key [E]" data-coords="ROW 1 · COL 03" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">3</span>
+            <span data-design-text-token="mono-md">e</span>
+          </button>
+          <button type="button" data-key="R" data-label="Key [R]" data-coords="ROW 1 · COL 04" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">4</span>
+            <span data-design-text-token="mono-md">r</span>
+          </button>
+          <button type="button" data-key="T" data-label="Key [T]" data-coords="ROW 1 · COL 05" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">5</span>
+            <span data-design-text-token="mono-md">t</span>
+          </button>
+          <button type="button" data-key="Y" data-label="Key [Y]" data-coords="ROW 1 · COL 06" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">6</span>
+            <span data-design-text-token="mono-md">y</span>
+          </button>
+          <button type="button" data-key="U" data-label="Key [U]" data-coords="ROW 1 · COL 07" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">7</span>
+            <span data-design-text-token="mono-md">u</span>
+          </button>
+          <button type="button" data-key="I" data-label="Key [I]" data-coords="ROW 1 · COL 08" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">8</span>
+            <span data-design-text-token="mono-md">i</span>
+          </button>
+          <button type="button" data-key="O" data-label="Key [O]" data-coords="ROW 1 · COL 09" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">9</span>
+            <span data-design-text-token="mono-md">o</span>
+          </button>
+          <button type="button" data-key="P" data-label="Key [P]" data-coords="ROW 1 · COL 10" class="kbd-key relative h-11 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">0</span>
+            <span data-design-text-token="mono-md">p</span>
+          </button>
+        </div>
+
+        <!-- Row 2: A S D F G H J K L -->
+        <div class="grid grid-cols-9 gap-gutter-xs px-gutter-md">
+          <button type="button" data-key="A" data-label="Key [A]" data-coords="ROW 2 · COL 01" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">@</span>
+            <span data-design-text-token="mono-md">a</span>
+          </button>
+          <button type="button" data-key="S" data-label="Key [S]" data-coords="ROW 2 · COL 02" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">#</span>
+            <span data-design-text-token="mono-md">s</span>
+          </button>
+          <button type="button" data-key="D" data-label="Key [D]" data-coords="ROW 2 · COL 03" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">$</span>
+            <span data-design-text-token="mono-md">d</span>
+          </button>
+          <button type="button" data-key="F" data-label="Key [F]" data-coords="ROW 2 · COL 04" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">_</span>
+            <span data-design-text-token="mono-md">f</span>
+          </button>
+          <button type="button" data-key="G" data-label="Key [G]" data-coords="ROW 2 · COL 05" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">&amp;</span>
+            <span data-design-text-token="mono-md">g</span>
+          </button>
+          <button type="button" data-key="H" data-label="Key [H]" data-coords="ROW 2 · COL 06" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">-</span>
+            <span data-design-text-token="mono-md">h</span>
+          </button>
+          <button type="button" data-key="J" data-label="Key [J]" data-coords="ROW 2 · COL 07" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">+</span>
+            <span data-design-text-token="mono-md">j</span>
+          </button>
+          <button type="button" data-key="K" data-label="Key [K]" data-coords="ROW 2 · COL 08" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">(</span>
+            <span data-design-text-token="mono-md">k</span>
+          </button>
+          <button type="button" data-key="L" data-label="Key [L]" data-coords="ROW 2 · COL 09" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">)</span>
+            <span data-design-text-token="mono-md">l</span>
+          </button>
+        </div>
+
+        <!-- Row 3: SHIFT Z X C V B N M BKSP -->
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" data-key="SHIFT" data-label="Shift" data-coords="ROW 3 · COL 01" class="kbd-key col-span-1 h-10 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shift</span>
+          </button>
+          <button type="button" data-key="Z" data-label="Key [Z]" data-coords="ROW 3 · COL 02" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">*</span>
+            <span data-design-text-token="mono-md">z</span>
+          </button>
+          <button type="button" data-key="X" data-label="Key [X]" data-coords="ROW 3 · COL 03" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">&#34;</span>
+            <span data-design-text-token="mono-md">x</span>
+          </button>
+          <button type="button" data-key="C" data-label="Key [C]" data-coords="ROW 3 · COL 04" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">&#39;</span>
+            <span data-design-text-token="mono-md">c</span>
+          </button>
+          <button type="button" data-key="V" data-label="Key [V]" data-coords="ROW 3 · COL 05" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">:</span>
+            <span data-design-text-token="mono-md">v</span>
+          </button>
+          <button type="button" data-key="B" data-label="Key [B]" data-coords="ROW 3 · COL 06" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">;</span>
+            <span data-design-text-token="mono-md">b</span>
+          </button>
+          <button type="button" data-key="N" data-label="Key [N]" data-coords="ROW 3 · COL 07" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">!</span>
+            <span data-design-text-token="mono-md">n</span>
+          </button>
+          <button type="button" data-key="M" data-label="Key [M]" data-coords="ROW 3 · COL 08" class="kbd-key h-10 flex flex-col items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant leading-none">?</span>
+            <span data-design-text-token="mono-md">m</span>
+          </button>
+          <button type="button" data-key="BKSP" data-label="Backspace" data-coords="ROW 3 · COL 09" class="kbd-key col-span-2 h-10 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">backspace</span>
+          </button>
+        </div>
+
+        <!-- Row 4: ?123 / SPACE - ENTER -->
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" data-key="SYM" data-label="Symbols Layer" data-coords="ROW 4 · COL 01" class="kbd-key col-span-2 h-10 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">?123</span>
+          </button>
+          <button type="button" data-key="/" data-label="Forward Slash" data-coords="ROW 4 · COL 03" class="kbd-key col-span-1 h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="mono-md">/</span>
+          </button>
+          <button type="button" data-key="SPACE" data-label="Spacebar" data-coords="ROW 4 · COL 04" class="kbd-key col-span-4 h-10 flex items-center justify-center bg-surface-container-high text-on-surface-variant border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">KEYGRID · BASH</span>
+          </button>
+          <button type="button" data-key="-" data-label="Dash / Flag" data-coords="ROW 4 · COL 08" class="kbd-key col-span-1 h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="mono-md">-</span>
+          </button>
+          <button type="button" data-key="ENTER" data-label="Return / Exec" data-coords="ROW 4 · COL 09" class="kbd-key col-span-2 h-10 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_return</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const bindings = {
+        M1: { tap: 'Ctrl+B %', hold: 'Ctrl+B "', swipe: 'tmux ls', legend: 'SPLIT' },
+        ESC: { tap: '\\x1b', hold: ':wq\\n', swipe: 'Ctrl+[', legend: 'ESC' },
+        TAB: { tap: '\\t', hold: 'Shift+Tab', swipe: 'fzf', legend: 'TAB' },
+        CTRL: { tap: 'Sticky Ctrl', hold: 'Lock Ctrl', swipe: 'Ctrl+C', legend: 'CTRL' },
+        ALT: { tap: 'Sticky Alt', hold: 'Meta', swipe: 'Alt+.', legend: 'ALT' },
+        '|': { tap: '|', hold: '| grep -rn ', swipe: '||', legend: '|' },
+        '~': { tap: '~/', hold: '$HOME', swipe: 'cd ~', legend: '~' },
+        K: { tap: 'k', hold: 'kubectl get po', swipe: '(', legend: 'K' },
+        B: { tap: 'b', hold: 'Ctrl+B', swipe: ';', legend: 'B' },
+        C: { tap: 'c', hold: 'Ctrl+C', swipe: "'", legend: 'C' },
+        R: { tap: 'r', hold: 'Ctrl+R', swipe: '4', legend: 'R' }
+      };
+
+      let activeKey = 'M1';
+      let activeGesture = 'tap';
+      let isRecording = false;
+
+      const keyBadge = document.getElementById('selected-key-badge');
+      const keyTitle = document.getElementById('selected-key-title');
+      const keyCoords = document.getElementById('selected-key-coords');
+      const seqInput = document.getElementById('sequence-input');
+      const legendInput = document.getElementById('legend-input');
+      const recStatus = document.getElementById('recording-status');
+      const recBtn = document.getElementById('record-chord-btn');
+      const recLabel = document.getElementById('record-btn-label');
+      const m1Label = document.getElementById('slot-m1-label');
+      const saveBtn = document.getElementById('save-keymap-btn');
+      const saveBtnText = document.getElementById('save-btn-text');
+
+      function getBinding(key) {
+        if (!bindings[key]) {
+          bindings[key] = { tap: key.toLowerCase(), hold: 'Ctrl+' + key, swipe: '', legend: key };
+        }
+        return bindings[key];
+      }
+
+      function syncInspector() {
+        const b = getBinding(activeKey);
+        seqInput.value = b[activeGesture] || '';
+        legendInput.value = b.legend || activeKey;
+      }
+
+      function highlightKey(targetBtn) {
+        document.querySelectorAll('.kbd-key').forEach((btn) => {
+          const isSpecial = ['ESC', 'TAB', 'CTRL', 'ALT', '|', '~', 'M1', 'SHIFT', 'BKSP', 'SYM', 'ENTER'].includes(btn.dataset.key);
+          btn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+          btn.classList.add(isSpecial ? 'bg-surface-container' : 'bg-surface-container-high', 'text-on-surface', 'border-outline-variant');
+        });
+        targetBtn.classList.remove('bg-surface-container', 'bg-surface-container-high', 'text-on-surface', 'border-outline-variant');
+        targetBtn.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+      }
+
+      document.querySelectorAll('.kbd-key').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.key;
+          if (isRecording) {
+            const prefix = seqInput.value ? seqInput.value + '+' : '';
+            seqInput.value = prefix + (key.length === 1 ? key.toUpperCase() : key);
+            return;
+          }
+          activeKey = key;
+          keyBadge.textContent = key;
+          keyTitle.textContent = btn.dataset.label || key;
+          keyCoords.textContent = btn.dataset.coords || '';
+          highlightKey(btn);
+          syncInspector();
+        });
+      });
+
+      document.querySelectorAll('.gesture-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.gesture-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          activeGesture = tab.dataset.gesture;
+          syncInspector();
+        });
+      });
+
+      document.querySelectorAll('.profile-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.profile-tab').forEach((t) => {
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+        });
+      });
+
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          seqInput.value = chip.dataset.preset;
+          if (activeKey === 'M1' && chip.dataset.legend) {
+            legendInput.value = chip.dataset.legend;
+          }
+        });
+      });
+
+      recBtn.addEventListener('click', () => {
+        isRecording = !isRecording;
+        if (isRecording) {
+          seqInput.value = '';
+          recStatus.classList.remove('hidden');
+          recLabel.textContent = 'Stop recording';
+          recBtn.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+        } else {
+          recStatus.classList.add('hidden');
+          recLabel.textContent = 'Record chord';
+          recBtn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+        }
+      });
+
+      document.getElementById('apply-slot-btn').addEventListener('click', () => {
+        const b = getBinding(activeKey);
+        b[activeGesture] = seqInput.value;
+        b.legend = legendInput.value || activeKey;
+        if (activeKey === 'M1' && m1Label) {
+          m1Label.textContent = b.legend.slice(0, 6).toUpperCase();
+        }
+        isRecording = false;
+        recStatus.classList.add('hidden');
+        recLabel.textContent = 'Record chord';
+        recBtn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+      });
+
+      document.getElementById('reset-slot-btn').addEventListener('click', () => {
+        seqInput.value = '';
+        legendInput.value = activeKey;
+      });
+
+      saveBtn.addEventListener('click', () => {
+        saveBtnText.textContent = 'Saved';
+        setTimeout(() => { saveBtnText.textContent = 'Save'; }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>

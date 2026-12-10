@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Theme Customizer — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to settings" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Terminal Theme</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · ANSI &amp; FONT</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <button id="apply-theme-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85 active:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+        <span id="apply-theme-label" data-design-text-token="label-lg">Apply</span>
+      </button>
+    </header>
+
+    <!-- Live Terminal Preview Pane -->
+    <section aria-label="Live terminal preview" class="p-gutter-lg border-b border-outline-variant bg-surface-container-lowest flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">LIVE BUFFER PREVIEW</span>
+        <span id="preview-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">CARBON · 13PX · BLOCK</span>
+      </div>
+
+      <div id="terminal-preview" class="bg-surface border border-outline-variant p-gutter-md font-mono text-mono-md text-on-surface flex flex-col gap-gutter-xs transition-colors duration-panel-switch">
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="mono-md" class="text-on-surface-variant">root@bastion:~#</span>
+          <span data-design-text-token="mono-md">kubectl get po -n ops</span>
+        </div>
+        <div class="flex items-center justify-between text-on-surface-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">NAME</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">READY   STATUS</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-md" class="tabular-nums">coredns-5d78c9-x4k</span>
+          <span data-design-text-token="mono-md" class="tabular-nums">1/1   Running</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-md" class="tabular-nums">etcd-control-01</span>
+          <span data-design-text-token="mono-md" class="tabular-nums">1/1   Running</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="mono-md" class="text-on-surface-variant">root@bastion:~#</span>
+          <span data-design-text-token="mono-md">tmux attach -t 0</span>
+          <span id="cursor-glyph" data-design-text-token="mono-md" class="inline-block px-gutter-2xs bg-inverse-surface text-inverse-on-surface">_</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theme Controls -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-gutter-lg">
+
+      <!-- Surface Polarity / Preset -->
+      <!-- COMPONENT: card-outlined -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Surface &amp; Contrast</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PALETTE</span>
+        </header>
+
+        <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Surface preset">
+          <button type="button" role="tab" aria-selected="true" data-theme="carbon" class="theme-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center transition-colors duration-key-tap">
+            <span data-design-text-token="mono-sm">CARBON</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-theme="void" class="theme-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+            <span data-design-text-token="mono-sm">VOID</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-theme="paper" class="theme-tab py-gutter-xs px-gutter-xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+            <span data-design-text-token="mono-sm">PAPER</span>
+          </button>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Carbon uses deep neutral #141314 to prevent light text halation in dark server rooms; Paper inverts for daylight field work.
+        </p>
+      </article>
+
+      <!-- Typography Scale -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Buffer Typography</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">IBM PLEX MONO</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">FONT SIZE</span>
+          <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Font size">
+            <button type="button" role="tab" aria-selected="false" data-size="11px" data-class="text-mono-sm" class="size-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+              <span data-design-text-token="mono-sm">11 PX</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" data-size="13px" data-class="text-mono-md" class="size-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center transition-colors duration-key-tap">
+              <span data-design-text-token="mono-sm">13 PX</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-size="15px" data-class="text-mono-lg" class="size-tab py-gutter-xs px-gutter-xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+              <span data-design-text-token="mono-sm">15 PX</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">CURSOR SHAPE</span>
+          <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Cursor shape">
+            <button type="button" role="tab" aria-selected="true" data-cursor="BLOCK" class="cursor-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center transition-colors duration-key-tap">
+              <span data-design-text-token="mono-sm">BLOCK</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cursor="BEAM" class="cursor-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+              <span data-design-text-token="mono-sm">BEAM</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cursor="UNDER" class="cursor-tab py-gutter-xs px-gutter-xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+              <span data-design-text-token="mono-sm">UNDER</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Keycap Style & Haptics -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Keycap Styling</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">IME OVERLAY</span>
+        </header>
+
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sub-legend hints</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Show swipe-up symbols on QWERTY keys</span>
+          </div>
+          <button id="toggle-hints" type="button" aria-pressed="true" class="toggle-btn px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+            <span data-design-text-token="mono-sm">ON</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Haptic key click</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">12ms crisp tactile pulse on tap</span>
+          </div>
+          <button id="toggle-haptic" type="button" aria-pressed="true" class="toggle-btn px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+            <span data-design-text-token="mono-sm">ON</span>
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const preview = document.getElementById('terminal-preview');
+      const previewMeta = document.getElementById('preview-meta');
+      const cursorGlyph = document.getElementById('cursor-glyph');
+      const applyBtn = document.getElementById('apply-theme-btn');
+      const applyLabel = document.getElementById('apply-theme-label');
+
+      let state = { theme: 'CARBON', size: '13PX', cursor: 'BLOCK' };
+
+      function updateMeta() {
+        previewMeta.textContent = state.theme + ' · ' + state.size + ' · ' + state.cursor;
+      }
+
+      function activateTab(groupSelector, clicked) {
+        document.querySelectorAll(groupSelector).forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+          t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        clicked.setAttribute('aria-selected', 'true');
+        clicked.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        clicked.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+      }
+
+      document.querySelectorAll('.theme-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activateTab('.theme-tab', tab);
+          const t = tab.dataset.theme;
+          state.theme = t.toUpperCase();
+          preview.classList.remove('bg-surface', 'bg-surface-container-lowest', 'bg-inverse-surface', 'text-on-surface', 'text-inverse-on-surface');
+          if (t === 'paper') {
+            preview.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          } else if (t === 'void') {
+            preview.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          } else {
+            preview.classList.add('bg-surface', 'text-on-surface');
+          }
+          updateMeta();
+        });
+      });
+
+      document.querySelectorAll('.size-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activateTab('.size-tab', tab);
+          state.size = tab.dataset.size.toUpperCase();
+          preview.classList.remove('text-mono-sm', 'text-mono-md', 'text-mono-lg');
+          preview.classList.add(tab.dataset.class);
+          updateMeta();
+        });
+      });
+
+      document.querySelectorAll('.cursor-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activateTab('.cursor-tab', tab);
+          state.cursor = tab.dataset.cursor;
+          if (state.cursor === 'BLOCK') {
+            cursorGlyph.textContent = ' ';
+            cursorGlyph.className = 'inline-block px-gutter-xs bg-inverse-surface text-inverse-on-surface';
+          } else if (state.cursor === 'BEAM') {
+            cursorGlyph.textContent = '|';
+            cursorGlyph.className = 'inline-block text-on-surface';
+          } else {
+            cursorGlyph.textContent = '_';
+            cursorGlyph.className = 'inline-block text-on-surface';
+          }
+          updateMeta();
+        });
+      });
+
+      document.querySelectorAll('.toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOn = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          const span = btn.querySelector('span');
+          if (isOn) {
+            span.textContent = 'OFF';
+            btn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+            btn.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+          } else {
+            span.textContent = 'ON';
+            btn.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+            btn.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+          }
+        });
+      });
+
+      applyBtn.addEventListener('click', () => {
+        applyLabel.textContent = 'Applied';
+        setTimeout(() => { applyLabel.textContent = 'Apply'; }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>

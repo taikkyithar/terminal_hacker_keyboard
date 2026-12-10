@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSH Key &amp; Agent Manager — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to SSH connections" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SSH Key &amp; Agent</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · ED25519 / RSA</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <button id="new-key-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85 active:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+        <span data-design-text-token="label-lg">New key</span>
+      </button>
+    </header>
+
+    <!-- Agent Policy & Passphrase Timeout -->
+    <section aria-label="SSH Agent policy" class="p-gutter-lg border-b border-outline-variant bg-surface-container-lowest flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">SSH Agent forwarding</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hardware-backed Android Keystore</span>
+        </div>
+        <button type="button" aria-pressed="true" class="js-toggle-opt px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+          <span data-design-text-token="mono-sm">ON</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">PASSPHRASE TIMEOUT</span>
+        <div class="grid grid-cols-4 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Passphrase timeout">
+          <button type="button" role="tab" aria-selected="false" data-timeout="5m" class="timeout-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center">
+            <span data-design-text-token="mono-sm">5M</span>
+          </button>
+          <button type="button" role="tab" aria-selected="true" data-timeout="1h" class="timeout-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center">
+            <span data-design-text-token="mono-sm">1H</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-timeout="session" class="timeout-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center">
+            <span data-design-text-token="mono-sm">SESS</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-timeout="lock" class="timeout-tab py-gutter-xs px-gutter-xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center">
+            <span data-design-text-token="mono-sm">LOCK</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Keyring List -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-gutter-lg">
+
+      <!-- Inline Ed25519 Key Generator (Hidden by default) -->
+      <article id="new-key-drawer" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hidden bg-surface-container-low border border-primary rounded-none p-gutter-md flex-col gap-gutter-md">
+        <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Generate Keypair</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ED25519</span>
+        </header>
+        <div class="flex flex-col gap-gutter-sm">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Key Comment / Alias</span>
+            <input id="new-key-alias" type="text" placeholder="ops-pixel9-ed25519" class="w-full px-gutter-md py-gutter-xs bg-surface-container-lowest text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Passphrase (Optional)</span>
+            <input id="new-key-pass" type="password" placeholder="••••••••••••" class="w-full px-gutter-md py-gutter-xs bg-surface-container-lowest text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-key-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button id="gen-key-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary">
+            <span data-design-text-token="label-lg">Generate</span>
+          </button>
+        </footer>
+      </article>
+
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYRING</span>
+        <span id="key-count-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 KEYS · 2 LOADED</span>
+      </div>
+
+      <div id="key-list" class="flex flex-col gap-gutter-sm">
+
+        <!-- Key 1: Ed25519 Unlocked -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="key-card bg-surface-container-low border border-primary rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="key-status px-gutter-xs py-gutter-2xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">LOADED</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">prod-bastion</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ED25519</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">SHA256:9xK4mP2vLq8Rt7nZ3cB1wF5hJ6dY0sA</p>
+          </div>
+          <footer class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TTL 54m</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-pub-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Copy pub</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="lock-key-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Lock</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Key 2: YubiKey Hardware -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="key-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">NFC / USB</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">yubikey-piv-9a</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ECDSA-SK</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">SHA256:4fR8tY2uI9oP1aS3dF5gH7jK9lZ0xC</p>
+          </div>
+          <footer class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TOUCH REQ</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-pub-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Verify</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="lock-key-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Lock</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Key 3: Legacy RSA Locked -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="key-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="key-status px-gutter-xs py-gutter-2xs bg-surface-container text-on-surface-variant font-mono text-mono-sm border border-outline-variant">LOCKED</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">legacy-cisco</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">RSA-4096</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">SHA256:7bN2mK9jH4gF6dS1aP8oI3uY5tR2eW</p>
+          </div>
+          <footer class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PASSPHRASE</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-pub-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Copy pub</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="lock-key-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Unlock</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const newKeyBtn = document.getElementById('new-key-btn');
+      const drawer = document.getElementById('new-key-drawer');
+      const cancelBtn = document.getElementById('cancel-key-btn');
+      const genBtn = document.getElementById('gen-key-btn');
+      const keyList = document.getElementById('key-list');
+      const keyCountLabel = document.getElementById('key-count-label');
+
+      document.querySelectorAll('.timeout-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.timeout-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+        });
+      });
+
+      document.querySelectorAll('.js-toggle-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOn = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          const span = btn.querySelector('span');
+          span.textContent = isOn ? 'OFF' : 'ON';
+          btn.classList.toggle('bg-inverse-surface', !isOn);
+          btn.classList.toggle('text-inverse-on-surface', !isOn);
+          btn.classList.toggle('border-inverse-surface', !isOn);
+          btn.classList.toggle('bg-surface-container', isOn);
+          btn.classList.toggle('text-on-surface-variant', isOn);
+          btn.classList.toggle('border-outline-variant', isOn);
+        });
+      });
+
+      newKeyBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+        drawer.classList.toggle('flex');
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      });
+
+      genBtn.addEventListener('click', () => {
+        const alias = document.getElementById('new-key-alias').value.trim() || 'ops-pixel9-ed25519';
+        const card = document.createElement('article');
+        card.className = 'key-card bg-surface-container-low border border-primary rounded-none p-gutter-md flex flex-col gap-gutter-sm';
+        card.innerHTML =
+          '<header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">' +
+          '<div class="flex items-center gap-gutter-sm">' +
+          '<span data-design-text-token="mono-sm" class="key-status px-gutter-xs py-gutter-2xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">LOADED</span>' +
+          '<h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">' + alias + '</h2>' +
+          '</div>' +
+          '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ED25519</span>' +
+          '</header>' +
+          '<div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">' +
+          '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">SHA256:2vK9mL4pQ7wE1rT8yU3iO6aS5dF0gH</p>' +
+          '</div>' +
+          '<footer class="flex items-center justify-between">' +
+          '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TTL 60m</span>' +
+          '<div class="flex items-center gap-gutter-sm">' +
+          '<button type="button" class="copy-pub-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant"><span data-design-text-token="label-lg">Copy pub</span></button>' +
+          '<button type="button" class="lock-key-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary"><span data-design-text-token="label-lg">Lock</span></button>' +
+          '</div>' +
+          '</footer>';
+        keyList.prepend(card);
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        const total = keyList.querySelectorAll('.key-card').length;
+        keyCountLabel.textContent = total + ' KEYS · ' + (total - 1) + ' LOADED';
+      });
+
+      keyList.addEventListener('click', (e) => {
+        const cp = e.target.closest('.copy-pub-btn');
+        if (cp) {
+          const sp = cp.querySelector('span');
+          const prev = sp.textContent;
+          sp.textContent = prev === 'Verify' ? 'Verified' : 'Copied';
+          setTimeout(() => { sp.textContent = prev; }, 1000);
+          return;
+        }
+        const lk = e.target.closest('.lock-key-btn');
+        if (lk) {
+          const sp = lk.querySelector('span');
+          const isLock = sp.textContent === 'Lock';
+          sp.textContent = isLock ? 'Unlock' : 'Lock';
+          const status = lk.closest('.key-card').querySelector('.key-status');
+          if (status) {
+            status.textContent = isLock ? 'LOCKED' : 'LOADED';
+            status.classList.toggle('bg-inverse-surface', !isLock);
+            status.classList.toggle('text-inverse-on-surface', !isLock);
+            status.classList.toggle('bg-surface-container', isLock);
+            status.classList.toggle('text-on-surface-variant', isLock);
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

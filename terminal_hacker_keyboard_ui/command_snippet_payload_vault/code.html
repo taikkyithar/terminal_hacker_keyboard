@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command Snippet &amp; Payload Vault — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header, Search & Snippets -->
+    <div class="flex flex-col flex-1">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to terminal" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Snippet Vault</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · QUICK COMMANDS</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="new-snippet-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85 active:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg">New</span>
+        </button>
+      </header>
+
+      <!-- Search + Category Strip -->
+      <section aria-label="Filter snippets" class="p-gutter-lg border-b border-outline-variant bg-surface-container-lowest flex flex-col gap-gutter-md">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Search Commands &amp; Payloads</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant inline-flex items-center">
+              <span class="material-symbols-outlined text-[16px]">search</span>
+            </span>
+            <input id="snippet-search" type="search" placeholder="kubectl, docker, nmap, systemctl..." class="w-full pl-9 pr-gutter-md py-gutter-sm bg-surface-container-low text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </label>
+
+        <!-- 5-Column Category Strip -->
+        <div class="grid grid-cols-5 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Snippet categories">
+          <button type="button" role="tab" aria-selected="true" data-cat="all" class="cat-tab py-gutter-xs px-gutter-2xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center">
+            <span data-design-text-token="mono-sm">ALL</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cat="k8s" class="cat-tab py-gutter-xs px-gutter-2xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center hover:text-on-surface">
+            <span data-design-text-token="mono-sm">K8S</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cat="docker" class="cat-tab py-gutter-xs px-gutter-2xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center hover:text-on-surface">
+            <span data-design-text-token="mono-sm">DOCKER</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cat="nmap" class="cat-tab py-gutter-xs px-gutter-2xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center hover:text-on-surface">
+            <span data-design-text-token="mono-sm">NMAP</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-cat="sys" class="cat-tab py-gutter-xs px-gutter-2xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center hover:text-on-surface">
+            <span data-design-text-token="mono-sm">SYS</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Snippet List -->
+      <main class="flex-1 flex flex-col gap-gutter-md p-gutter-lg">
+
+        <!-- Optional Add Snippet Form -->
+        <article id="new-snippet-drawer" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hidden bg-surface-container-low border border-primary rounded-none p-gutter-md flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">New Command Snippet</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">VAULT</span>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Title</span>
+              <input id="new-snip-title" type="text" placeholder="Restart ingress controller" class="w-full px-gutter-md py-gutter-xs bg-surface-container-lowest text-on-surface font-body text-body-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Command</span>
+              <input id="new-snip-cmd" type="text" placeholder="kubectl rollout restart ds/nginx -n ingress" class="w-full px-gutter-md py-gutter-xs bg-surface-container-lowest text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+            <button id="cancel-snip-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button id="save-snip-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary">
+              <span data-design-text-token="label-lg">Save</span>
+            </button>
+          </footer>
+        </article>
+
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SAVED SNIPPETS</span>
+          <span id="snip-count-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 COMMANDS</span>
+        </div>
+
+        <div id="snippet-list" class="flex flex-col gap-gutter-sm">
+
+          <!-- Snippet 1: kubectl -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="k8s" data-search="kubectl get failing pods status.phase" class="snip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">List failing pods</h2>
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">K8S</span>
+            </header>
+            <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">kubectl get po -A --field-selector=status.phase!=Running</p>
+            </div>
+            <footer class="flex items-center justify-end gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Copy</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-cmd="kubectl get po -A --field-selector=status.phase!=Running" class="insert-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Insert</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Snippet 2: docker -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="docker" data-search="docker logs tail container stats" class="snip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tail container logs</h2>
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">DOCKER</span>
+            </header>
+            <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">docker logs -f --tail 100 $(docker ps -q | head -n1)</p>
+            </div>
+            <footer class="flex items-center justify-end gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Copy</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-cmd="docker logs -f --tail 100 $(docker ps -q | head -n1)" class="insert-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Insert</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Snippet 3: nmap -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="nmap" data-search="nmap syn port scan service version" class="snip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SYN scan + service detect</h2>
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">NMAP</span>
+            </header>
+            <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">nmap -sS -sV -T4 --open 10.20.4.0/24</p>
+            </div>
+            <footer class="flex items-center justify-end gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Copy</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-cmd="nmap -sS -sV -T4 --open 10.20.4.0/24" class="insert-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Insert</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Snippet 4: systemctl -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-cat="sys" data-search="systemctl failed units journalctl" class="snip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Inspect failed systemd units</h2>
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">SYS</span>
+            </header>
+            <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">systemctl --failed --no-pager &amp;&amp; journalctl -p err -n 20</p>
+            </div>
+            <footer class="flex items-center justify-end gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="copy-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+                <span data-design-text-token="label-lg">Copy</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-cmd="systemctl --failed --no-pager &amp;&amp; journalctl -p err -n 20" class="insert-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+                <span data-design-text-token="label-lg">Insert</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Anchored Bottom Live Terminal Prompt Bar -->
+    <section aria-label="Target terminal prompt" class="bg-surface-container-lowest border-t border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ACTIVE SESSION · PROD-BASTION-01</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ONE-TAP INSERT</span>
+      </div>
+      <div class="bg-surface border border-outline-variant p-gutter-sm font-mono text-mono-sm text-on-surface flex items-center gap-gutter-xs overflow-x-auto">
+        <span data-design-text-token="mono-sm" class="text-on-surface-variant shrink-0">root@bastion:~#</span>
+        <span id="injected-cmd" data-design-text-token="mono-sm" class="text-on-surface">Tap Insert on any snippet...</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('snippet-search');
+      const catTabs = document.querySelectorAll('.cat-tab');
+      const listEl = document.getElementById('snippet-list');
+      const countLabel = document.getElementById('snip-count-label');
+      const injectedCmd = document.getElementById('injected-cmd');
+      const newBtn = document.getElementById('new-snippet-btn');
+      const drawer = document.getElementById('new-snippet-drawer');
+      const cancelBtn = document.getElementById('cancel-snip-btn');
+      const saveBtn = document.getElementById('save-snip-btn');
+
+      let activeCat = 'all';
+
+      function filterSnippets() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const cards = listEl.querySelectorAll('.snip-card');
+        let visible = 0;
+        cards.forEach((c) => {
+          const matchCat = activeCat === 'all' || c.dataset.cat === activeCat;
+          const matchQ = !q || (c.dataset.search || '').toLowerCase().includes(q);
+          if (matchCat && matchQ) {
+            c.classList.remove('hidden');
+            visible++;
+          } else {
+            c.classList.add('hidden');
+          }
+        });
+        countLabel.textContent = visible + (visible === 1 ? ' COMMAND' : ' COMMANDS');
+      }
+
+      catTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          catTabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          activeCat = tab.dataset.cat;
+          filterSnippets();
+        });
+      });
+
+      searchInput.addEventListener('input', filterSnippets);
+
+      listEl.addEventListener('click', (e) => {
+        const ins = e.target.closest('.insert-btn');
+        if (ins) {
+          injectedCmd.textContent = ins.dataset.cmd || '';
+          const sp = ins.querySelector('span');
+          if (sp) {
+            sp.textContent = 'Inserted';
+            setTimeout(() => { sp.textContent = 'Insert'; }, 1000);
+          }
+          return;
+        }
+        const cp = e.target.closest('.copy-btn');
+        if (cp) {
+          const sp = cp.querySelector('span');
+          if (sp) {
+            sp.textContent = 'Copied';
+            setTimeout(() => { sp.textContent = 'Copy'; }, 1000);
+          }
+        }
+      });
+
+      newBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+        drawer.classList.toggle('flex');
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      });
+
+      saveBtn.addEventListener('click', () => {
+        const title = document.getElementById('new-snip-title').value.trim() || 'Restart nginx ingress';
+        const cmd = document.getElementById('new-snip-cmd').value.trim() || 'kubectl rollout restart ds/nginx -n ingress';
+        const card = document.createElement('article');
+        card.className = 'snip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm';
+        card.dataset.cat = 'k8s';
+        card.dataset.search = (title + ' ' + cmd).toLowerCase();
+        card.innerHTML =
+          '<header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">' +
+          '<h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">' + title + '</h2>' +
+          '<span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">K8S</span>' +
+          '</header>' +
+          '<div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">' +
+          '<p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">' + cmd + '</p>' +
+          '</div>' +
+          '<footer class="flex items-center justify-end gap-gutter-sm">' +
+          '<button type="button" class="copy-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant"><span data-design-text-token="label-lg">Copy</span></button>' +
+          '<button type="button" data-cmd="' + cmd + '" class="insert-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary"><span data-design-text-token="label-lg">Insert</span></button>' +
+          '</footer>';
+        listEl.prepend(card);
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        filterSnippets();
+      });
+    })();
+  </script>
+
+
+</body></html>

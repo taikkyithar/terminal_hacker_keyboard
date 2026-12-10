@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android IME Setup Flow — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Setup Steps -->
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · ANDROID SETUP</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Enable Keyboard</h1>
+        </div>
+        <span id="setup-progress-badge" data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm tabular-nums">1 / 3 DONE</span>
+      </header>
+
+      <!-- Progress Hairline Bar -->
+      <div class="grid grid-cols-3 border-b border-outline-variant bg-surface-container-lowest">
+        <div id="prog-1" class="h-1 bg-inverse-surface border-r border-outline-variant"></div>
+        <div id="prog-2" class="h-1 bg-surface-container-lowest border-r border-outline-variant"></div>
+        <div id="prog-3" class="h-1 bg-surface-container-lowest"></div>
+      </div>
+
+      <!-- Setup Steps -->
+      <main class="flex flex-col gap-gutter-md p-gutter-lg">
+
+        <!-- Step 1: Enable IME -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STEP 01</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Enable System IME</h2>
+            </div>
+            <span id="status-step-1" data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">ENABLED</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Toggle Keygrid Terminal IME on under Android Settings &gt; System &gt; Languages &amp; input.
+          </p>
+          <footer class="pt-gutter-xs border-t border-outline-variant flex items-center justify-end">
+            <button data-step="1" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="step-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="label-lg">Open settings</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Step 2: Set Default IME -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-primary rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STEP 02</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Select Default Keyboard</h2>
+            </div>
+            <span id="status-step-2" data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container text-on-surface-variant font-mono text-mono-sm border border-outline-variant">PENDING</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Switch your active Android input method to Keygrid for Termux, SSH, and serial consoles.
+          </p>
+          <footer class="pt-gutter-xs border-t border-outline-variant flex items-center justify-end">
+            <button data-step="2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="step-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+              <span data-design-text-token="label-lg">Select keyboard</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Step 3: USB-OTG & Clipboard Permissions -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STEP 03</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">USB-OTG &amp; Keystore</h2>
+            </div>
+            <span id="status-step-3" data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container text-on-surface-variant font-mono text-mono-sm border border-outline-variant">OPTIONAL</span>
+          </header>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Allow USB serial device access (/dev/ttyUSB0) and hardware-backed Keystore SSH agent signing.
+          </p>
+          <footer class="pt-gutter-xs border-t border-outline-variant flex items-center justify-end">
+            <button data-step="3" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="step-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="label-lg">Grant access</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Test Input Box -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full pt-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Test Keygrid Input</span>
+          <input type="text" placeholder="Tap here to test ESC, CTRL, and QWERTY..." class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface font-mono text-mono-md rounded-none border border-outline-variant placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+
+      </main>
+    </div>
+
+    <!-- Bottom Finish Action -->
+    <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between gap-gutter-md">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">KEYGRID v2.4</span>
+      <button id="finish-setup-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+        <span id="finish-setup-label" data-design-text-token="label-lg">Finish setup</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const done = { 1: true, 2: false, 3: false };
+      const badge = document.getElementById('setup-progress-badge');
+
+      function updateProgress() {
+        const count = Object.values(done).filter(Boolean).length;
+        badge.textContent = count + ' / 3 DONE';
+        [1, 2, 3].forEach((n) => {
+          const bar = document.getElementById('prog-' + n);
+          if (bar) {
+            bar.classList.toggle('bg-inverse-surface', done[n]);
+            bar.classList.toggle('bg-surface-container-lowest', !done[n]);
+          }
+        });
+      }
+
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = Number(btn.dataset.step);
+          done[step] = true;
+          const st = document.getElementById('status-step-' + step);
+          if (st) {
+            st.textContent = step === 1 ? 'ENABLED' : step === 2 ? 'ACTIVE' : 'GRANTED';
+            st.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            st.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          }
+          updateProgress();
+        });
+      });
+
+      document.getElementById('finish-setup-btn').addEventListener('click', () => {
+        const lbl = document.getElementById('finish-setup-label');
+        lbl.textContent = 'Ready';
+        setTimeout(() => { lbl.textContent = 'Finish setup'; }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language &amp; Layout Switcher — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+Myanmar:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .myanmar-script { font-family: 'Noto Sans Myanmar', 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Controls -->
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to settings" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Languages &amp; Layouts</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · UNICODE UTF-8</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="save-lang-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85 active:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <span id="save-lang-label" data-design-text-token="label-lg">Save</span>
+        </button>
+      </header>
+
+      <!-- Active Input Language Quick Strip -->
+      <nav aria-label="Active keyboard layout" class="grid grid-cols-4 border-b border-outline-variant bg-surface-container-lowest">
+        <button type="button" data-lang="en" class="lang-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">EN-US</span>
+        </button>
+        <button type="button" data-lang="my" class="lang-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">MY-UNI</span>
+        </button>
+        <button type="button" data-lang="ja" class="lang-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">JA-KANA</span>
+        </button>
+        <button type="button" data-lang="ar" class="lang-tab py-gutter-sm px-gutter-xs text-center bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">AR-UTF8</span>
+        </button>
+      </nav>
+
+      <!-- Main Settings Area -->
+      <main class="flex flex-col gap-gutter-md p-gutter-lg">
+
+        <!-- Burma / Myanmar Unicode System Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Myanmar Unicode</h2>
+              <span data-design-text-token="body-sm" class="myanmar-script font-body text-body-sm text-on-surface-variant">မြန်မာ</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">U+1000–U+109F</span>
+          </header>
+
+          <!-- Encoding Standard -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ENCODING &amp; LAYOUT</span>
+            <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Myanmar layout standard">
+              <button type="button" role="tab" aria-selected="true" data-my-layout="MM3" class="my-layout-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center transition-colors duration-key-tap">
+                <span data-design-text-token="mono-sm">MYANMAR3</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-my-layout="KEYMAN" class="my-layout-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+                <span data-design-text-token="mono-sm">KEYMAN</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-my-layout="PHONETIC" class="my-layout-tab py-gutter-xs px-gutter-xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center transition-colors duration-key-tap hover:text-on-surface">
+                <span data-design-text-token="mono-sm">PHONETIC</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Terminal Safe Options -->
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Keep ASCII extra-key bar</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Lock ESC, CTRL, ALT, |, ~ to ASCII</span>
+            </div>
+            <button type="button" aria-pressed="true" class="js-toggle-opt px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+              <span data-design-text-token="mono-sm">ON</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Zawgyi auto-normalize</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Convert legacy pasted logs to UTF-8</span>
+            </div>
+            <button type="button" aria-pressed="true" class="js-toggle-opt px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+              <span data-design-text-token="mono-sm">ON</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Other Supported Languages -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Supported Languages</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">3 ENABLED</span>
+          </header>
+
+          <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">English (US QWERTY)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ASCII · TERMINAL DEFAULT</span>
+            </div>
+            <button type="button" aria-pressed="true" class="js-toggle-opt px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+              <span data-design-text-token="mono-sm">ON</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between py-gutter-xs border-b border-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Japanese (Romaji / Kana)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UTF-8 · IME BRIDGE</span>
+            </div>
+            <button type="button" aria-pressed="true" class="js-toggle-opt px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+              <span data-design-text-token="mono-sm">ON</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Arabic (UTF-8 RTL)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">BIDI · TERMINAL SAFE</span>
+            </div>
+            <button type="button" aria-pressed="false" class="js-toggle-opt px-gutter-md py-gutter-xs bg-surface-container text-on-surface-variant font-mono text-mono-sm border border-outline-variant rounded-none">
+              <span data-design-text-token="mono-sm">OFF</span>
+            </button>
+          </div>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Anchored Bottom Live Myanmar Unicode + ASCII Extra-Key Preview -->
+    <section aria-label="Live language keyboard preview" class="bg-surface-container-lowest border-t border-outline-variant flex flex-col">
+      <div class="flex items-center justify-between px-gutter-sm py-gutter-xs border-b border-outline-variant bg-surface-container-low">
+        <span id="kbd-lang-status" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">MYANMAR UNICODE · MYANMAR3</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UTF-8</span>
+      </div>
+
+      <!-- ASCII Terminal Extra-Key Bar (Locked to ASCII) -->
+      <div class="grid grid-cols-7 gap-gutter-xs p-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+        <button type="button" class="h-8 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">ESC</span></button>
+        <button type="button" class="h-8 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">TAB</span></button>
+        <button type="button" class="h-8 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">CTRL</span></button>
+        <button type="button" class="h-8 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">ALT</span></button>
+        <button type="button" class="h-8 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">|</span></button>
+        <button type="button" class="h-8 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">~</span></button>
+        <button id="globe-switch-btn" type="button" aria-label="Cycle language" class="h-8 flex items-center justify-center bg-inverse-surface text-inverse-on-surface border border-inverse-surface font-mono text-mono-sm rounded-none"><span id="globe-label" data-design-text-token="mono-sm">MY</span></button>
+      </div>
+
+      <!-- Dynamic Language Key Rows (Myanmar Unicode by default, toggles to EN-US) -->
+      <div id="kbd-rows-my" class="flex flex-col gap-gutter-xs p-gutter-xs bg-surface-container-lowest pb-gutter-sm">
+        <!-- Row 1 -->
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ဆ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">တ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">န</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">မ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">အ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ပ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">က</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">င</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">သ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">စ</span></button>
+        </div>
+        <!-- Row 2 -->
+        <div class="grid grid-cols-9 gap-gutter-xs px-gutter-md">
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ေ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ျ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ိ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">်</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ါ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">့</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ြ</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ု</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ူ</span></button>
+        </div>
+        <!-- Row 3 -->
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" class="col-span-1 h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">shift</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ဖ</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ထ</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ခ</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">လ</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ဘ</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ည</span></button>
+          <button type="button" class="h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant myanmar-script text-body-md rounded-none"><span data-design-text-token="body-md">ာ</span></button>
+          <button type="button" class="col-span-2 h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">backspace</span></button>
+        </div>
+        <!-- Row 4 -->
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" class="col-span-2 h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">?123</span></button>
+          <button type="button" class="col-span-1 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">/</span></button>
+          <button type="button" class="col-span-4 h-9 flex items-center justify-center bg-surface-container-high text-on-surface-variant border border-outline-variant myanmar-script text-body-sm rounded-none"><span data-design-text-token="body-sm">မြန်မာ · UNICODE</span></button>
+          <button type="button" class="col-span-1 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">-</span></button>
+          <button type="button" class="col-span-2 h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_return</span></button>
+        </div>
+      </div>
+
+      <!-- English QWERTY Fallback Rows (Hidden by default) -->
+      <div id="kbd-rows-en" class="hidden flex-col gap-gutter-xs p-gutter-xs bg-surface-container-lowest pb-gutter-sm">
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">q</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">w</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">e</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">r</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">t</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">y</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">u</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">i</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">o</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">p</span></button>
+        </div>
+        <div class="grid grid-cols-9 gap-gutter-xs px-gutter-md">
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">a</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">s</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">d</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">f</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">g</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">h</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">j</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">k</span></button>
+          <button type="button" class="h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">l</span></button>
+        </div>
+        <div class="grid grid-cols-10 gap-gutter-xs">
+          <button type="button" class="col-span-2 h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">?123</span></button>
+          <button type="button" class="col-span-1 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">/</span></button>
+          <button type="button" class="col-span-4 h-9 flex items-center justify-center bg-surface-container-high text-on-surface-variant border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">EN-US · ASCII</span></button>
+          <button type="button" class="col-span-1 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">-</span></button>
+          <button type="button" class="col-span-2 h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_return</span></button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const langStatus = document.getElementById('kbd-lang-status');
+      const rowsMy = document.getElementById('kbd-rows-my');
+      const rowsEn = document.getElementById('kbd-rows-en');
+      const globeBtn = document.getElementById('globe-switch-btn');
+      const globeLabel = document.getElementById('globe-label');
+      const saveBtn = document.getElementById('save-lang-btn');
+      const saveLabel = document.getElementById('save-lang-label');
+
+      let activeLang = 'my';
+      let myLayout = 'MYANMAR3';
+
+      function setLanguage(lang) {
+        activeLang = lang;
+        document.querySelectorAll('.lang-tab').forEach((t) => {
+          const isMatch = t.dataset.lang === lang;
+          t.classList.toggle('bg-inverse-surface', isMatch);
+          t.classList.toggle('text-inverse-on-surface', isMatch);
+          t.classList.toggle('bg-surface-container-lowest', !isMatch);
+          t.classList.toggle('text-on-surface-variant', !isMatch);
+        });
+        if (lang === 'my') {
+          rowsMy.classList.remove('hidden');
+          rowsMy.classList.add('flex');
+          rowsEn.classList.add('hidden');
+          rowsEn.classList.remove('flex');
+          globeLabel.textContent = 'MY';
+          langStatus.textContent = 'MYANMAR UNICODE · ' + myLayout;
+        } else {
+          rowsMy.classList.add('hidden');
+          rowsMy.classList.remove('flex');
+          rowsEn.classList.remove('hidden');
+          rowsEn.classList.add('flex');
+          globeLabel.textContent = lang.toUpperCase();
+          langStatus.textContent = lang === 'en' ? 'ENGLISH (US) · ASCII' : lang.toUpperCase() + ' · UTF-8';
+        }
+      }
+
+      document.querySelectorAll('.lang-tab').forEach((tab) => {
+        tab.addEventListener('click', () => setLanguage(tab.dataset.lang));
+      });
+
+      globeBtn.addEventListener('click', () => {
+        setLanguage(activeLang === 'my' ? 'en' : 'my');
+      });
+
+      document.querySelectorAll('.my-layout-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.my-layout-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          myLayout = tab.dataset.myLayout;
+          if (activeLang === 'my') {
+            langStatus.textContent = 'MYANMAR UNICODE · ' + myLayout;
+          }
+        });
+      });
+
+      document.querySelectorAll('.js-toggle-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOn = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          const span = btn.querySelector('span');
+          if (isOn) {
+            span.textContent = 'OFF';
+            btn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+            btn.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+          } else {
+            span.textContent = 'ON';
+            btn.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+            btn.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'border-inverse-surface');
+          }
+        });
+      });
+
+      saveBtn.addEventListener('click', () => {
+        saveLabel.textContent = 'Saved';
+        setTimeout(() => { saveLabel.textContent = 'Save'; }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>

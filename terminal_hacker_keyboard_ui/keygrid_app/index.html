@@ -1,0 +1,775 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Keygrid — Terminal IME</title>
+<meta name="claude:search" content="Keygrid is a dark, monochrome Swiss-grid Android-style terminal keyboard app you can use in the browser. It runs a simulated SSH shell with a tappable on-screen keyboard, sticky CTRL and ALT modifiers, tmux window tabs, a connection-profile manager, a command snippet vault, and a keymap editor for the seven extra-bar slots. Everything is flat near-black with hairline dividers, square corners, and inverted white keycaps. Think Termux or JuiceSSH rendered as a Swiss typographic grid.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      'primary':'#E5E2E2','on-primary':'#141314','primary-container':'#303037','on-primary-container':'#E3E1EA',
+      'secondary':'#C8C5C9','on-secondary':'#1B1B1E','secondary-container':'#2A2A2A','on-secondary-container':'#E5E2E2',
+      'background':'#141314','on-background':'#E5E2E2','surface':'#141314',
+      'surface-container-lowest':'#0E0E0E','surface-container-low':'#1C1B1C','surface-container':'#201F20',
+      'surface-container-high':'#2A2A2A','surface-container-highest':'#353435',
+      'on-surface':'#E5E2E2','on-surface-variant':'#919095','outline':'#77767C','outline-variant':'#47464B',
+      'inverse-surface':'#E5E2E2','inverse-on-surface':'#141314',
+      'error':'#FFB4AB','on-error':'#690005','error-container':'#93000A','on-error-container':'#FFDAD6'
+    },
+    borderRadius: { 'none':'0px','DEFAULT':'0px','sm':'0px','md':'0px','lg':'0px','full':'0px' },
+    spacing: { 'gutter-2xs':'2px','gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'32px' },
+    fontFamily: { 'body':['Inter','sans-serif'],'mono':['"IBM Plex Mono"','monospace'] },
+    fontSize: {
+      'display-lg':['40px',{lineHeight:'44px',letterSpacing:'-0.5px',fontWeight:'400'}],
+      'display-lg-mobile':['28px',{lineHeight:'32px',letterSpacing:'-0.25px',fontWeight:'400'}],
+      'headline-lg':['24px',{lineHeight:'28px',letterSpacing:'-0.2px',fontWeight:'500'}],
+      'headline-md':['18px',{lineHeight:'24px',letterSpacing:'0px',fontWeight:'500'}],
+      'title-md':['15px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'500'}],
+      'body-md':['14px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'400'}],
+      'body-sm':['12px',{lineHeight:'16px',letterSpacing:'0px',fontWeight:'400'}],
+      'mono-lg':['15px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'500'}],
+      'mono-md':['13px',{lineHeight:'18px',letterSpacing:'0px',fontWeight:'400'}],
+      'mono-sm':['11px',{lineHeight:'14px',letterSpacing:'0.4px',fontWeight:'500'}],
+      'label-lg':['13px',{lineHeight:'16px',letterSpacing:'0.2px',fontWeight:'500'}],
+      'label-sm':['10px',{lineHeight:'12px',letterSpacing:'0.6px',fontWeight:'500'}]
+    },
+    transitionDuration: { 'key-tap':'80ms','panel-switch':'150ms' },
+    transitionTimingFunction: { 'key-tap':'ease-out','panel-switch':'cubic-bezier(0.2,0,0,1)' }
+  }}
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style>
+  *{border-radius:0 !important}
+  .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1 !important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
+  ::-webkit-scrollbar{width:4px;height:4px}
+  ::-webkit-scrollbar-track{background:#0E0E0E}
+  ::-webkit-scrollbar-thumb{background:#47464B}
+  body{-webkit-tap-highlight-color:transparent}
+  .key{transition:background-color 80ms ease-out,color 80ms ease-out,border-color 80ms ease-out}
+  .key:active{background:#E5E2E2;color:#141314}
+  .key.on{background:#E5E2E2;color:#141314;border-color:#E5E2E2}
+  .caret{display:inline-block;width:8px;height:16px;background:#E5E2E2;vertical-align:-3px}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  .caret{animation:blink 1s step-end infinite}
+  [hidden]{display:none !important}
+  input,textarea,select{border-radius:0 !important}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div id="app" class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col border-x border-outline-variant">
+
+  <!-- ===== HEADER ===== -->
+  <header class="shrink-0 flex items-center justify-between px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-lowest">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <span id="hdr-badge" class="px-gutter-xs py-gutter-2xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">SSH</span>
+      <div class="flex flex-col min-w-0">
+        <h1 id="hdr-title" class="font-mono text-mono-md text-on-surface truncate">prod-bastion-01</h1>
+        <span id="hdr-sub" class="font-mono text-label-sm text-on-surface-variant uppercase truncate">198.51.100.24 · TMUX 0</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-gutter-xs shrink-0">
+      <span id="hdr-status" class="font-mono text-label-sm text-on-surface-variant uppercase">ONLINE</span>
+      <button id="btn-kbd" type="button" aria-label="Toggle keyboard"
+        class="key inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface border border-outline-variant">
+        <span class="material-symbols-outlined text-[18px]">keyboard</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== VIEWS ===== -->
+  <main id="views" class="flex-1 min-h-0 overflow-hidden">
+
+    <!-- ---------- TERMINAL ---------- -->
+    <section data-view="term" class="h-full flex flex-col">
+      <nav id="tmux-tabs" aria-label="Tmux windows" class="shrink-0 grid grid-cols-3 border-b border-outline-variant bg-surface-container-lowest"></nav>
+      <div id="term-buffer" class="flex-1 min-h-0 overflow-y-auto bg-surface p-gutter-md font-mono text-mono-md flex flex-col gap-gutter-2xs">
+        <div id="term-out" class="flex flex-col gap-gutter-2xs"></div>
+        <div class="flex items-start flex-wrap gap-gutter-xs pt-gutter-xs">
+          <span id="term-prompt" class="text-on-surface-variant whitespace-pre">root@bastion:~#</span>
+          <span id="term-line" class="text-on-surface break-all"></span><span class="caret"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- HOSTS ---------- -->
+    <section data-view="hosts" class="h-full flex flex-col" hidden>
+      <div class="shrink-0 flex items-center justify-between px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-lowest">
+        <h2 class="text-headline-md">Connections</h2>
+        <button data-act="host-new" class="key inline-flex items-center gap-gutter-xs px-gutter-sm h-9 bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[16px]">add</span>NEW
+        </button>
+      </div>
+      <div id="host-list" class="flex-1 overflow-y-auto divide-y divide-outline-variant"></div>
+    </section>
+
+    <!-- ---------- SNIPPETS ---------- -->
+    <section data-view="snips" class="h-full flex flex-col" hidden>
+      <div class="shrink-0 flex items-center justify-between px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-lowest">
+        <h2 class="text-headline-md">Snippet vault</h2>
+        <button data-act="snip-new" class="key inline-flex items-center gap-gutter-xs px-gutter-sm h-9 bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[16px]">add</span>NEW
+        </button>
+      </div>
+      <div class="shrink-0 px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-lowest">
+        <input id="snip-search" type="search" placeholder="filter sequences…"
+          class="w-full h-9 px-gutter-sm bg-surface-container-low border border-outline-variant text-on-surface font-mono text-mono-md placeholder:text-on-surface-variant focus:outline focus:outline-1 focus:outline-primary">
+      </div>
+      <div id="snip-list" class="flex-1 overflow-y-auto divide-y divide-outline-variant"></div>
+    </section>
+
+    <!-- ---------- KEYMAP ---------- -->
+    <section data-view="keymap" class="h-full flex flex-col" hidden>
+      <div class="shrink-0 px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-lowest">
+        <h2 class="text-headline-md">Keymap editor</h2>
+        <p class="text-body-sm text-on-surface-variant mt-gutter-2xs">Tap a slot in the extra bar, then assign a sequence.</p>
+      </div>
+      <div class="shrink-0 grid grid-cols-7 gap-gutter-xs p-gutter-xs border-b border-outline-variant bg-surface-container-lowest" id="keymap-bar"></div>
+      <div id="keymap-detail" class="flex-1 overflow-y-auto"></div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section data-view="settings" class="h-full flex flex-col" hidden>
+      <div class="shrink-0 px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-lowest">
+        <h2 class="text-headline-md">Profile &amp; settings</h2>
+      </div>
+      <div id="settings-body" class="flex-1 overflow-y-auto"></div>
+    </section>
+  </main>
+
+  <!-- ===== KEYBOARD ===== -->
+  <section id="keyboard" aria-label="Keygrid terminal keyboard"
+    class="shrink-0 border-t border-outline-variant bg-surface-container-lowest">
+    <div id="extra-bar" class="grid grid-cols-7 gap-gutter-xs p-gutter-xs border-b border-outline-variant"></div>
+    <div id="rows" class="flex flex-col gap-gutter-xs p-gutter-xs"></div>
+  </section>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav id="nav" class="shrink-0 grid grid-cols-5 border-t border-outline-variant bg-surface-container-lowest"></nav>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div id="modal" class="fixed inset-0 z-50 bg-black/70 flex items-end justify-center" hidden>
+  <div class="w-full max-w-md bg-surface-container-low border-t border-outline-variant max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-outline-variant">
+      <h3 id="modal-title" class="text-headline-md">Edit</h3>
+      <button data-act="modal-close" class="key w-9 h-9 inline-flex items-center justify-center border border-outline-variant bg-surface-container">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+    <div id="modal-body" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-md"></div>
+    <div id="modal-foot" class="grid grid-cols-2 border-t border-outline-variant"></div>
+  </div>
+</div>
+
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-[96px] z-[60] px-gutter-md py-gutter-sm bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm" hidden></div>
+
+<script>
+/* ============================ STATE ============================ */
+const KEY = 'keygrid.v2';
+const DEFAULTS = {
+  activeHost: 'h1',
+  hosts: [
+    { id:'h1', name:'prod-bastion-01', host:'198.51.100.24', port:22, user:'root', auth:'ed25519', tag:'PROD' },
+    { id:'h2', name:'k8s-jump',        host:'10.10.4.7',     port:2222, user:'ops',  auth:'ed25519', tag:'OPS'  },
+    { id:'h3', name:'lab-pi',          host:'192.168.1.40',  port:22, user:'pi',   auth:'password', tag:'LAB'  }
+  ],
+  snips: [
+    { id:'s1', name:'tmux split-v',   seq:'tmux split-window -h',            tag:'TMUX' },
+    { id:'s2', name:'tail syslog',    seq:'tail -f /var/log/syslog',         tag:'LOGS' },
+    { id:'s3', name:'pods in ops',    seq:'kubectl get po -n ops -o wide',   tag:'K8S'  },
+    { id:'s4', name:'listening ports',seq:'ss -tulpn | grep LISTEN',         tag:'NET'  },
+    { id:'s5', name:'disk usage',     seq:'df -h --output=source,pcent,target', tag:'SYS' }
+  ],
+  extra: [
+    { label:'ESC',  seq:'\u001b',  kind:'key'  },
+    { label:'TAB',  seq:'\t',      kind:'key'  },
+    { label:'CTRL', seq:'',        kind:'mod'  },
+    { label:'ALT',  seq:'',        kind:'mod'  },
+    { label:'|',    seq:'|',       kind:'char' },
+    { label:'~',    seq:'~',       kind:'char' },
+    { label:'/',    seq:'/',       kind:'char' }
+  ],
+  settings: { sticky:true, haptics:true, sound:false, bigkeys:false, confirmDestructive:true }
+};
+let S = load();
+function load(){
+  try { const r = JSON.parse(localStorage.getItem(KEY)); if(r && r.hosts) return Object.assign({}, structuredClone(DEFAULTS), r); }
+  catch(e){}
+  return structuredClone(DEFAULTS);
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const uid = p => p + Math.random().toString(36).slice(2,8);
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============================ TOAST ============================ */
+let toastT;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(()=> t.hidden = true, 1600);
+}
+function buzz(ms=10){ if(S.settings.haptics && navigator.vibrate) navigator.vibrate(ms); }
+
+/* ============================ ROUTER ============================ */
+const NAV = [
+  { id:'term',     icon:'terminal',     label:'TERM' },
+  { id:'hosts',    icon:'dns',          label:'HOSTS' },
+  { id:'snips',    icon:'content_paste',label:'SNIPS' },
+  { id:'keymap',   icon:'grid_view',    label:'KEYS' },
+  { id:'settings', icon:'tune',         label:'CONF' }
+];
+let view = 'term';
+function renderNav(){
+  $('#nav').innerHTML = NAV.map(n => `
+    <button data-nav="${n.id}" class="key flex flex-col items-center justify-center gap-gutter-2xs py-gutter-sm border-r border-outline-variant last:border-r-0
+      ${view===n.id ? 'bg-inverse-surface text-inverse-on-surface' : 'bg-surface-container-lowest text-on-surface-variant'}">
+      <span class="material-symbols-outlined text-[18px]">${n.icon}</span>
+      <span class="font-mono text-label-sm">${n.label}</span>
+    </button>`).join('');
+}
+function go(id){
+  view = id;
+  $$('#views > section').forEach(s => s.hidden = s.dataset.view !== id);
+  $('#keyboard').hidden = (id !== 'term');
+  renderNav(); renderHeader();
+  if(id==='hosts') renderHosts();
+  if(id==='snips') renderSnips();
+  if(id==='keymap') renderKeymap();
+  if(id==='settings') renderSettings();
+}
+function renderHeader(){
+  const h = activeHost();
+  const map = {
+    term:['SSH', h.name, `${h.host}:${h.port} · TMUX ${winIdx}`],
+    hosts:['NET','Connections', `${S.hosts.length} PROFILES`],
+    snips:['VAULT','Snippet vault', `${S.snips.length} SEQUENCES`],
+    keymap:['MAP','Keymap editor','EXTRA BAR · 7 SLOTS'],
+    settings:['CONF','Settings','KEYGRID 2.0']
+  };
+  const [b,t,s] = map[view];
+  $('#hdr-badge').textContent = b; $('#hdr-title').textContent = t; $('#hdr-sub').textContent = s;
+  $('#hdr-status').textContent = connected ? 'ONLINE' : 'OFFLINE';
+  $('#hdr-status').className = 'font-mono text-label-sm uppercase ' + (connected ? 'text-on-surface-variant' : 'text-error');
+}
+const activeHost = () => S.hosts.find(h => h.id === S.activeHost) || S.hosts[0];
+
+/* ============================ TERMINAL ============================ */
+let connected = true, winIdx = 0, line = '', hist = [], histPtr = -1, ctrl = false, alt = false, symLayer = false;
+const WINDOWS = ['0:bash','1:k8s','2:logs'];
+let buf = { 0:[], 1:[], 2:[] };
+const FS = {
+  '~': ['deploy.sh','notes.md','.ssh','logs'],
+  '~/logs': ['nginx.log','auth.log'],
+  '~/.ssh': ['id_ed25519','id_ed25519.pub','known_hosts','config'],
+  '/': ['bin','etc','home','var','usr','opt'],
+  '/etc': ['passwd','hosts','ssh','nginx'],
+  '/var': ['log','lib','tmp']
+};
+let cwd = '~';
+
+function out(text, cls='text-on-surface'){ buf[winIdx].push({ text, cls }); }
+function echoCmd(cmd){ buf[winIdx].push({ prompt: promptStr(), text: cmd }); }
+function promptStr(){ const h = activeHost(); return `${h.user}@${h.name.split('-')[0]}:${cwd}${h.user==='root'?'#':'$'}`; }
+
+function renderTerm(){
+  $('#term-prompt').textContent = promptStr();
+  $('#term-line').textContent = line;
+  $('#term-out').innerHTML = buf[winIdx].map(r => r.prompt
+    ? `<div class="flex items-start gap-gutter-xs pt-gutter-xs"><span class="text-on-surface-variant whitespace-pre">${esc(r.prompt)}</span><span class="break-all">${esc(r.text)}</span></div>`
+    : `<pre class="font-mono text-mono-sm whitespace-pre-wrap break-all ${r.cls}">${esc(r.text)}</pre>`
+  ).join('');
+  const b = $('#term-buffer'); b.scrollTop = b.scrollHeight;
+  $('#tmux-tabs').innerHTML = WINDOWS.map((w,i)=>`
+    <button data-win="${i}" class="key py-gutter-xs px-gutter-sm border-r border-outline-variant last:border-r-0 font-mono text-mono-sm text-center
+      ${i===winIdx ? 'bg-inverse-surface text-inverse-on-surface' : 'bg-surface-container-lowest text-on-surface-variant'}">${w}${i===winIdx?'*':''}</button>`).join('');
+}
+
+function run(cmdRaw){
+  const cmd = cmdRaw.trim();
+  echoCmd(cmdRaw);
+  if(cmd){ hist.push(cmd); histPtr = hist.length; }
+  const [c, ...args] = cmd.split(/\s+/);
+  const arg = args.join(' ');
+  switch(c){
+    case '': break;
+    case 'help': out(
+`Keygrid shell — built-ins
+  ls [path]      list directory      cd <path>     change directory
+  pwd            print working dir   cat <file>    print file
+  echo <text>    print text          clear         clear buffer
+  whoami uname   identity            date uptime   system time
+  ps  df  free   system state        history       command history
+  hosts          list ssh profiles   ssh <name>    switch profile
+  snips          list snippets       run <name>    execute snippet
+  exit           disconnect session`, 'text-on-surface-variant'); break;
+    case 'ls': {
+      const p = arg ? resolve(arg) : cwd;
+      const l = FS[p];
+      l ? out(l.join('   ')) : out(`ls: cannot access '${arg}': No such file or directory`,'text-error');
+      break;
+    }
+    case 'cd': {
+      const p = resolve(arg || '~');
+      if(FS[p]) { cwd = p; } else out(`cd: ${arg}: No such file or directory`,'text-error');
+      break;
+    }
+    case 'pwd': out(cwd === '~' ? `/home/${activeHost().user}` : cwd); break;
+    case 'cat':
+      if(!arg){ out('cat: missing operand','text-error'); break; }
+      out(FAKE_FILES[arg] || `cat: ${arg}: No such file or directory`, FAKE_FILES[arg] ? 'text-on-surface' : 'text-error');
+      break;
+    case 'echo': out(arg); break;
+    case 'clear': buf[winIdx] = []; break;
+    case 'whoami': out(activeHost().user); break;
+    case 'uname': out('Linux '+activeHost().name+' 6.8.0-45-generic #45-Ubuntu SMP x86_64 GNU/Linux'); break;
+    case 'date': out(new Date().toUTCString()); break;
+    case 'uptime': out(' 08:14:22 up 41 days,  3:12,  2 users,  load average: 0.14, 0.09, 0.07'); break;
+    case 'free': out('              total        used        free\nMem:          15Gi       4.2Gi       9.1Gi\nSwap:        2.0Gi          0B       2.0Gi'); break;
+    case 'df': out('Source      Use%  Mounted on\n/dev/sda1    42%  /\n/dev/sda2    11%  /var'); break;
+    case 'ps': out('  PID TTY          TIME CMD\n 1842 pts/0    00:00:00 bash\n 2290 pts/0    00:00:01 tmux\n 3011 pts/0    00:00:00 ps'); break;
+    case 'history': out(hist.map((h,i)=>`${String(i+1).padStart(4)}  ${h}`).join('\n') || '(empty)','text-on-surface-variant'); break;
+    case 'hosts': out(S.hosts.map(h=>`${h.id===S.activeHost?'*':' '} ${h.name.padEnd(18)} ${h.user}@${h.host}:${h.port}  [${h.tag}]`).join('\n')); break;
+    case 'ssh': {
+      const h = S.hosts.find(x => x.name === arg || x.host === arg);
+      if(!h){ out(`ssh: Could not resolve hostname ${arg}`,'text-error'); break; }
+      S.activeHost = h.id; save(); cwd='~'; connected = true;
+      out(`Connected to ${h.host} port ${h.port} (${h.auth}).`,'text-on-surface-variant');
+      break;
+    }
+    case 'snips': out(S.snips.map(s=>`${s.name.padEnd(18)} ${s.seq}`).join('\n')); break;
+    case 'run': {
+      const s = S.snips.find(x => x.name === arg);
+      if(!s){ out(`run: snippet '${arg}' not found — Unassigned`,'text-error'); break; }
+      renderTerm(); return run(s.seq);
+    }
+    case 'exit': case 'logout':
+      connected = false; out('Connection to '+activeHost().host+' closed.','text-on-surface-variant'); break;
+    case 'systemctl': out('● nginx.service - A high performance web server\n   Loaded: loaded (/lib/systemd/system/nginx.service; enabled)\n   Active: active (running) since Mon 08:14 UTC'); break;
+    case 'kubectl': out('NAME                 READY   STATUS    RESTARTS   AGE\ncoredns-5d78c9-x4k   1/1     Running   0          12d\netcd-control-01      1/1     Running   0          41d\napi-gw-7f9b4c        2/2     Running   1          3d'); break;
+    case 'tmux': out(`[tmux] ${arg || 'attached'}`,'text-on-surface-variant'); break;
+    case 'tail': out('Dec 10 08:14:02 bastion sshd[2201]: Accepted publickey for root\nDec 10 08:14:19 bastion sudo: root : TTY=pts/0 ; COMMAND=/bin/ss\nDec 10 08:15:40 bastion kernel: [UFW BLOCK] SRC=203.0.113.9','text-on-surface-variant'); break;
+    case 'ss': out('Netid State  Local Address:Port   Process\ntcp   LISTEN 0.0.0.0:22           sshd\ntcp   LISTEN 127.0.0.1:6443       kube-api\ntcp   LISTEN 0.0.0.0:443          nginx'); break;
+    default: out(`${c}: command not found`,'text-error');
+  }
+  line = ''; renderTerm(); renderHeader();
+}
+const FAKE_FILES = {
+  'notes.md': '# Runbook\n- rotate keys quarterly\n- never paste secrets into chat',
+  'deploy.sh': '#!/usr/bin/env bash\nset -euo pipefail\nkubectl rollout restart deploy/api -n ops',
+  'config': 'Host bastion\n  HostName 198.51.100.24\n  User root\n  IdentityFile ~/.ssh/id_ed25519'
+};
+function resolve(p){
+  if(!p) return cwd;
+  if(p === '..') return cwd.includes('/') && cwd !== '~' ? cwd.replace(/\/[^/]+$/,'') || '/' : '~';
+  if(p === '~' || p === '/') return p;
+  if(p.startsWith('/') || p.startsWith('~')) return p.replace(/\/$/,'');
+  return (cwd === '/' ? '/' : cwd + '/') + p.replace(/\/$/,'');
+}
+
+/* ============================ KEYBOARD ============================ */
+const ROWS_ALPHA = [
+  ['q','w','e','r','t','y','u','i','o','p'],
+  ['a','s','d','f','g','h','j','k','l'],
+  ['z','x','c','v','b','n','m']
+];
+const ROWS_SYM = [
+  ['1','2','3','4','5','6','7','8','9','0'],
+  ['-','_','=','+','[',']','{','}',':'],
+  [';','"',"'",'<','>','?','\\']
+];
+function renderKeyboard(){
+  $('#extra-bar').innerHTML = S.extra.map((k,i)=>{
+    const on = (k.kind==='mod') && ((k.label==='CTRL'&&ctrl)||(k.label==='ALT'&&alt));
+    return `<button data-ex="${i}" class="key ${on?'on':''} h-9 flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-sm truncate px-gutter-2xs">${esc(k.label)}</button>`;
+  }).join('');
+  const rows = symLayer ? ROWS_SYM : ROWS_ALPHA;
+  const h = S.settings.bigkeys ? 'h-12' : 'h-10';
+  let html = '';
+  rows.forEach((r,ri)=>{
+    html += `<div class="flex gap-gutter-xs ${ri===1?'px-[5%]':ri===2?'':''}">`;
+    if(ri===2) html += `<button data-act="shift" class="key flex-[1.4] ${h} flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm">${symLayer?'#+=':'SHIFT'}</button>`;
+    r.forEach(c => html += `<button data-char="${esc(c)}" class="key flex-1 ${h} flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-lg">${esc(c)}</button>`);
+    if(ri===2) html += `<button data-act="bksp" class="key flex-[1.4] ${h} flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant"><span class="material-symbols-outlined text-[18px]">backspace</span></button>`;
+    html += `</div>`;
+  });
+  html += `<div class="flex gap-gutter-xs">
+    <button data-act="layer" class="key flex-[1.4] ${h} flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm">${symLayer?'ABC':'?123'}</button>
+    <button data-char="-" class="key flex-1 ${h} flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-lg">-</button>
+    <button data-char=" " class="key flex-[4] ${h} flex items-center justify-center bg-surface-container text-on-surface-variant border border-outline-variant font-mono text-label-sm">SPACE</button>
+    <button data-char="." class="key flex-1 ${h} flex items-center justify-center bg-surface-container text-on-surface border border-outline-variant font-mono text-mono-lg">.</button>
+    <button data-act="enter" class="key flex-[1.8] ${h} flex items-center justify-center bg-inverse-surface text-inverse-on-surface border border-primary font-mono text-mono-sm">RUN</button>
+  </div>`;
+  $('#rows').innerHTML = html;
+}
+function type(ch){
+  if(ctrl){
+    const c = ch.toUpperCase();
+    ctrl = false;
+    if(c === 'C'){ echoCmd(line + '^C'); line=''; renderKeyboard(); renderTerm(); return; }
+    if(c === 'L'){ buf[winIdx] = []; line=''; renderKeyboard(); renderTerm(); return; }
+    if(c === 'D'){ line=''; connected=false; out('logout','text-on-surface-variant'); renderKeyboard(); renderTerm(); renderHeader(); return; }
+    if(c === 'B'){ winIdx = (winIdx+1)%3; line=''; renderKeyboard(); renderTerm(); renderHeader(); toast('tmux window '+winIdx); return; }
+    if(c === 'U'){ line=''; renderKeyboard(); renderTerm(); return; }
+    if(c === 'A'){ toast('^A — line start'); renderKeyboard(); renderTerm(); return; }
+    line += '^' + c; renderKeyboard(); renderTerm(); return;
+  }
+  if(alt){ alt = false; line += '\\e' + ch; renderKeyboard(); renderTerm(); return; }
+  line += ch; renderTerm();
+}
+function keyAction(a){
+  buzz();
+  if(a === 'bksp'){ line = line.slice(0,-1); renderTerm(); }
+  else if(a === 'enter'){ run(line); }
+  else if(a === 'layer'){ symLayer = !symLayer; renderKeyboard(); }
+  else if(a === 'shift'){ toast(symLayer ? 'extended symbols' : 'SHIFT — tap a letter'); }
+}
+function pressExtra(i){
+  buzz(); const k = S.extra[i];
+  if(k.kind === 'mod'){
+    if(k.label === 'CTRL'){ ctrl = !ctrl; alt = false; } else { alt = !alt; ctrl = false; }
+    renderKeyboard(); return;
+  }
+  if(k.kind === 'key'){
+    if(k.label === 'ESC'){ toast('ESC'); line = ''; renderTerm(); return; }
+    if(k.label === 'TAB'){
+      const parts = line.split(' '); const last = parts[parts.length-1] || '';
+      const pool = (FS[cwd]||[]).concat(['systemctl','kubectl','tmux','tail','history','whoami','clear','help']);
+      const m = pool.filter(x => x.startsWith(last) && last);
+      if(m.length === 1){ parts[parts.length-1] = m[0]; line = parts.join(' '); }
+      else if(m.length > 1){ out(m.join('   '),'text-on-surface-variant'); }
+      renderTerm(); return;
+    }
+  }
+  if(k.kind === 'run'){ run(k.seq); return; }
+  line += k.seq; renderTerm();
+}
+
+/* ============================ HOSTS ============================ */
+function renderHosts(){
+  $('#host-list').innerHTML = S.hosts.map(h => `
+    <article class="p-gutter-md flex items-start justify-between gap-gutter-sm ${h.id===S.activeHost?'bg-surface-container-low':''}">
+      <div class="min-w-0">
+        <div class="flex items-center gap-gutter-sm">
+          <h3 class="font-mono text-mono-lg truncate">${esc(h.name)}</h3>
+          <span class="px-gutter-xs bg-surface-container-high text-on-surface-variant font-mono text-label-sm">${esc(h.tag)}</span>
+          ${h.id===S.activeHost?'<span class="px-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-label-sm">ACTIVE</span>':''}
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-2xs truncate">${esc(h.user)}@${esc(h.host)}:${h.port}</p>
+        <p class="font-mono text-label-sm text-on-surface-variant uppercase mt-gutter-2xs">AUTH · ${esc(h.auth)}</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs shrink-0">
+        <button data-act="host-connect" data-id="${h.id}" class="key h-8 px-gutter-sm bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">CONNECT</button>
+        <div class="flex gap-gutter-xs">
+          <button data-act="host-edit" data-id="${h.id}" class="key h-8 w-8 flex items-center justify-center border border-outline-variant bg-surface-container"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+          <button data-act="host-del" data-id="${h.id}" class="key h-8 w-8 flex items-center justify-center border border-outline-variant bg-surface-container text-error"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+        </div>
+      </div>
+    </article>`).join('') || emptyState('No profiles','Add a connection to begin.');
+}
+const emptyState = (t,s) => `<div class="p-section text-center"><p class="font-mono text-mono-lg">${t}</p><p class="text-body-sm text-on-surface-variant mt-gutter-sm">${s}</p></div>`;
+
+/* ============================ SNIPPETS ============================ */
+let snipFilter = '';
+function renderSnips(){
+  const l = S.snips.filter(s => (s.name+s.seq+s.tag).toLowerCase().includes(snipFilter.toLowerCase()));
+  $('#snip-list').innerHTML = l.map(s => `
+    <article class="p-gutter-md flex items-start justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <div class="flex items-center gap-gutter-sm">
+          <h3 class="text-title-md truncate">${esc(s.name)}</h3>
+          <span class="px-gutter-xs bg-surface-container-high text-on-surface-variant font-mono text-label-sm">${esc(s.tag)}</span>
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant mt-gutter-xs break-all">${esc(s.seq)}</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs shrink-0">
+        <button data-act="snip-run" data-id="${s.id}" class="key h-8 px-gutter-sm bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">RUN</button>
+        <div class="flex gap-gutter-xs">
+          <button data-act="snip-insert" data-id="${s.id}" class="key h-8 w-8 flex items-center justify-center border border-outline-variant bg-surface-container"><span class="material-symbols-outlined text-[16px]">keyboard_tab</span></button>
+          <button data-act="snip-edit" data-id="${s.id}" class="key h-8 w-8 flex items-center justify-center border border-outline-variant bg-surface-container"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+          <button data-act="snip-del" data-id="${s.id}" class="key h-8 w-8 flex items-center justify-center border border-outline-variant bg-surface-container text-error"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+        </div>
+      </div>
+    </article>`).join('') || emptyState('Unassigned','No sequence matches this filter.');
+}
+
+/* ============================ KEYMAP ============================ */
+let slotSel = 0;
+function renderKeymap(){
+  $('#keymap-bar').innerHTML = S.extra.map((k,i)=>`
+    <button data-slot="${i}" class="key h-10 flex items-center justify-center border font-mono text-mono-sm truncate px-gutter-2xs
+      ${i===slotSel ? 'bg-inverse-surface text-inverse-on-surface border-primary' : 'bg-surface-container text-on-surface border-outline-variant'}">${esc(k.label)}</button>`).join('');
+  const k = S.extra[slotSel];
+  $('#keymap-detail').innerHTML = `
+    <div class="p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">SLOT ${slotSel+1} · EXTRA BAR</span>
+        <span class="px-gutter-xs bg-surface-container-high text-on-surface-variant font-mono text-label-sm uppercase">${esc(k.kind)}</span>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Keycap legend</span>
+        <input id="km-label" value="${esc(k.label)}" maxlength="6" class="h-10 px-gutter-sm bg-surface-container-low border border-outline-variant font-mono text-mono-md focus:outline focus:outline-1 focus:outline-primary">
+      </label>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Sequence</span>
+        <input id="km-seq" value="${esc(k.seq)}" placeholder="Unassigned" class="h-10 px-gutter-sm bg-surface-container-low border border-outline-variant font-mono text-mono-md focus:outline focus:outline-1 focus:outline-primary">
+      </label>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Behaviour</span>
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          ${['char','key','mod','run'].map(t=>`<button data-kind="${t}" class="key h-9 border font-mono text-mono-sm uppercase ${k.kind===t?'bg-inverse-surface text-inverse-on-surface border-primary':'bg-surface-container border-outline-variant text-on-surface'}">${t}</button>`).join('')}
+        </div>
+        <p class="text-body-sm text-on-surface-variant">char inserts text · key is ESC/TAB · mod is sticky CTRL/ALT · run executes the sequence.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-sm">
+        <button data-act="km-reset" class="key h-10 border border-outline-variant bg-surface-container font-mono text-mono-sm">RESET SLOT</button>
+        <button data-act="km-save" class="key h-10 bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">APPLY BINDING</button>
+      </div>
+      <div class="border-t border-outline-variant pt-gutter-md">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Bind a snippet</span>
+        <div class="flex flex-wrap gap-gutter-xs mt-gutter-sm">
+          ${S.snips.map(s=>`<button data-bind="${s.id}" class="key px-gutter-sm h-8 border border-outline-variant bg-surface-container font-mono text-mono-sm">${esc(s.name)}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================ SETTINGS ============================ */
+function renderSettings(){
+  const row = (k,label,desc) => `
+    <button data-toggle="${k}" class="w-full p-gutter-md flex items-center justify-between gap-gutter-md text-left">
+      <span class="min-w-0"><span class="block text-title-md">${label}</span><span class="block text-body-sm text-on-surface-variant mt-gutter-2xs">${desc}</span></span>
+      <span class="shrink-0 w-12 h-7 border border-outline-variant flex items-center ${S.settings[k]?'bg-inverse-surface justify-end':'bg-surface-container justify-start'}">
+        <span class="w-6 h-full ${S.settings[k]?'bg-surface':'bg-surface-container-highest'}"></span></span>
+    </button>`;
+  $('#settings-body').innerHTML = `
+    <div class="divide-y divide-outline-variant">
+      ${row('sticky','Sticky modifiers','CTRL and ALT stay armed until the next keycap.')}
+      ${row('haptics','Haptic feedback','Vibrate on keycap and action taps.')}
+      ${row('bigkeys','Tall keycaps','48px key height for gloved or field use.')}
+      ${row('confirmDestructive','Confirm destructive','Ask before deleting a profile or sequence.')}
+    </div>
+    <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <span class="font-mono text-label-sm text-on-surface-variant uppercase">Profile data</span>
+      <div class="grid grid-cols-2 gap-gutter-xs">
+        <button data-act="export" class="key h-10 border border-outline-variant bg-surface-container font-mono text-mono-sm">COPY JSON</button>
+        <button data-act="import" class="key h-10 border border-outline-variant bg-surface-container font-mono text-mono-sm">IMPORT JSON</button>
+      </div>
+      <button data-act="factory" class="key h-10 border border-error text-error bg-surface-container font-mono text-mono-sm">FACTORY RESET</button>
+    </div>
+    <div class="p-gutter-md border-t border-outline-variant font-mono text-label-sm text-on-surface-variant uppercase leading-5">
+      KEYGRID 2.0 · ${S.hosts.length} PROFILES · ${S.snips.length} SEQUENCES<br>STORAGE · LOCAL ONLY · NO SYNC
+    </div>`;
+}
+
+/* ============================ MODAL ============================ */
+let modalSave = null;
+function openModal(title, fields, onSave){
+  $('#modal-title').textContent = title;
+  $('#modal-body').innerHTML = fields.map(f => f.type === 'select'
+    ? `<label class="flex flex-col gap-gutter-xs"><span class="font-mono text-label-sm text-on-surface-variant uppercase">${f.label}</span>
+         <select name="${f.name}" class="h-10 px-gutter-sm bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface">
+           ${f.options.map(o=>`<option ${o===f.value?'selected':''}>${o}</option>`).join('')}</select></label>`
+    : `<label class="flex flex-col gap-gutter-xs"><span class="font-mono text-label-sm text-on-surface-variant uppercase">${f.label}</span>
+         <input name="${f.name}" value="${esc(f.value ?? '')}" placeholder="${esc(f.ph||'')}" inputmode="${f.type==='number'?'numeric':'text'}"
+           class="h-10 px-gutter-sm bg-surface-container-low border border-outline-variant font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:outline focus:outline-1 focus:outline-primary"></label>`
+  ).join('');
+  $('#modal-foot').innerHTML = `
+    <button data-act="modal-close" class="key h-12 border-r border-outline-variant bg-surface-container font-mono text-mono-sm">CANCEL</button>
+    <button data-act="modal-save" class="key h-12 bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">SAVE</button>`;
+  modalSave = onSave; $('#modal').hidden = false;
+}
+function closeModal(){ $('#modal').hidden = true; modalSave = null; }
+function showJSON(txt){
+  $('#modal-title').textContent = 'Profile JSON';
+  $('#modal-body').innerHTML = `<textarea readonly class="w-full h-64 p-gutter-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">${esc(txt)}</textarea>`;
+  $('#modal-foot').innerHTML = `<button data-act="modal-close" class="key h-12 col-span-2 bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">CLOSE</button>`;
+  modalSave = null; $('#modal').hidden = false;
+  setTimeout(()=>{ const t=$('#modal-body textarea'); t.focus(); t.select(); },0);
+}
+function modalValues(){
+  const o = {};
+  $$('#modal-body [name]').forEach(el => o[el.name] = el.value.trim());
+  return o;
+}
+function confirmDo(msg, fn){
+  if(!S.settings.confirmDestructive){ fn(); return; }
+  $('#modal-title').textContent = 'Confirm';
+  $('#modal-body').innerHTML = `<p class="text-body-md">${esc(msg)}</p><p class="font-mono text-mono-sm text-error">This cannot be undone.</p>`;
+  $('#modal-foot').innerHTML = `
+    <button data-act="modal-close" class="key h-12 border-r border-outline-variant bg-surface-container font-mono text-mono-sm">CANCEL</button>
+    <button data-act="modal-save" class="key h-12 bg-error-container text-on-error-container font-mono text-mono-sm">DELETE</button>`;
+  modalSave = () => { fn(); return true; };
+  $('#modal').hidden = false;
+}
+
+/* ============================ EVENTS ============================ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-nav],[data-act],[data-char],[data-ex],[data-win],[data-slot],[data-kind],[data-bind],[data-toggle]');
+  if(!t) return;
+  const d = t.dataset;
+
+  if(d.nav){ buzz(); go(d.nav); return; }
+  if(d.char !== undefined){ buzz(6); type(d.char); return; }
+  if(d.ex !== undefined){ pressExtra(+d.ex); return; }
+  if(d.win !== undefined){ winIdx = +d.win; renderTerm(); renderHeader(); return; }
+  if(d.slot !== undefined){ slotSel = +d.slot; renderKeymap(); return; }
+  if(d.kind){ S.extra[slotSel].kind = d.kind; save(); renderKeymap(); renderKeyboard(); return; }
+  if(d.bind){
+    const s = S.snips.find(x=>x.id===d.bind);
+    S.extra[slotSel] = { label: s.tag, seq: s.seq, kind:'run' };
+    save(); renderKeymap(); renderKeyboard(); toast('Bound to slot '+(slotSel+1)); return;
+  }
+  if(d.toggle){ S.settings[d.toggle] = !S.settings[d.toggle]; save(); renderSettings(); renderKeyboard(); return; }
+
+  switch(d.act){
+    case 'shift': case 'bksp': case 'enter': case 'layer': keyAction(d.act); break;
+
+    case 'host-new':
+      openModal('New connection', [
+        {name:'name',label:'Profile name',value:'',ph:'edge-router-02'},
+        {name:'host',label:'Host',value:'',ph:'10.0.0.1'},
+        {name:'port',label:'Port',value:'22',type:'number'},
+        {name:'user',label:'User',value:'root'},
+        {name:'tag',label:'Tag',value:'LAB'},
+        {name:'auth',label:'Auth',value:'ed25519',type:'select',options:['ed25519','rsa-4096','password','agent']}
+      ], v => {
+        if(!v.name || !v.host){ toast('Unassigned: name and host required'); return false; }
+        S.hosts.push({ id:uid('h'), name:v.name, host:v.host, port:+v.port||22, user:v.user||'root', auth:v.auth, tag:(v.tag||'LAB').toUpperCase() });
+        save(); renderHosts(); renderHeader(); toast('Profile added'); return true;
+      });
+      break;
+    case 'host-edit': {
+      const h = S.hosts.find(x=>x.id===d.id);
+      openModal('Edit connection', [
+        {name:'name',label:'Profile name',value:h.name},
+        {name:'host',label:'Host',value:h.host},
+        {name:'port',label:'Port',value:h.port,type:'number'},
+        {name:'user',label:'User',value:h.user},
+        {name:'tag',label:'Tag',value:h.tag},
+        {name:'auth',label:'Auth',value:h.auth,type:'select',options:['ed25519','rsa-4096','password','agent']}
+      ], v => {
+        Object.assign(h, { name:v.name||h.name, host:v.host||h.host, port:+v.port||22, user:v.user, auth:v.auth, tag:(v.tag||'LAB').toUpperCase() });
+        save(); renderHosts(); renderHeader(); toast('Profile updated'); return true;
+      });
+      break;
+    }
+    case 'host-del':
+      confirmDo('Delete profile ' + S.hosts.find(x=>x.id===d.id).name + '?', () => {
+        S.hosts = S.hosts.filter(x=>x.id!==d.id);
+        if(S.activeHost===d.id && S.hosts[0]) S.activeHost = S.hosts[0].id;
+        save(); renderHosts(); renderHeader(); toast('Profile deleted');
+      });
+      break;
+    case 'host-connect': {
+      const h = S.hosts.find(x=>x.id===d.id);
+      S.activeHost = h.id; save(); connected = true; cwd='~'; winIdx = 0;
+      buf[winIdx] = [];
+      out(`ssh ${h.user}@${h.host} -p ${h.port}`, 'text-on-surface-variant');
+      out(`Connected · ${h.auth} key accepted · tmux session attached`, 'text-on-surface');
+      go('term'); renderTerm(); toast('Connected to '+h.name);
+      break;
+    }
+
+    case 'snip-new':
+      openModal('New sequence', [
+        {name:'name',label:'Name',value:'',ph:'restart nginx'},
+        {name:'seq',label:'Sequence',value:'',ph:'systemctl restart nginx'},
+        {name:'tag',label:'Tag',value:'SYS'}
+      ], v => {
+        if(!v.name || !v.seq){ toast('Unassigned: name and sequence required'); return false; }
+        S.snips.push({ id:uid('s'), name:v.name, seq:v.seq, tag:(v.tag||'SYS').toUpperCase() });
+        save(); renderSnips(); renderHeader(); toast('Sequence saved'); return true;
+      });
+      break;
+    case 'snip-edit': {
+      const s = S.snips.find(x=>x.id===d.id);
+      openModal('Edit sequence', [
+        {name:'name',label:'Name',value:s.name},
+        {name:'seq',label:'Sequence',value:s.seq},
+        {name:'tag',label:'Tag',value:s.tag}
+      ], v => { Object.assign(s,{name:v.name||s.name,seq:v.seq||s.seq,tag:(v.tag||s.tag).toUpperCase()}); save(); renderSnips(); toast('Sequence updated'); return true; });
+      break;
+    }
+    case 'snip-del':
+      confirmDo('Delete sequence ' + S.snips.find(x=>x.id===d.id).name + '?', () => {
+        S.snips = S.snips.filter(x=>x.id!==d.id); save(); renderSnips(); renderHeader(); toast('Sequence deleted');
+      });
+      break;
+    case 'snip-run': {
+      const s = S.snips.find(x=>x.id===d.id);
+      go('term'); run(s.seq); toast('Ran '+s.name); break;
+    }
+    case 'snip-insert': {
+      const s = S.snips.find(x=>x.id===d.id);
+      line += (line && !line.endsWith(' ') ? ' ' : '') + s.seq;
+      go('term'); renderTerm(); toast('Inserted into buffer'); break;
+    }
+
+    case 'km-save': {
+      const label = $('#km-label').value.trim() || 'KEY';
+      const seq = $('#km-seq').value;
+      S.extra[slotSel] = { label, seq, kind: S.extra[slotSel].kind };
+      save(); renderKeymap(); renderKeyboard(); toast('Binding applied'); break;
+    }
+    case 'km-reset':
+      S.extra[slotSel] = structuredClone(DEFAULTS.extra[slotSel] || {label:'KEY',seq:'',kind:'char'});
+      save(); renderKeymap(); renderKeyboard(); toast('Slot reset'); break;
+
+    case 'export': {
+      const txt = JSON.stringify(S,null,2);
+      const done = () => toast('Profile copied to clipboard');
+      try { navigator.clipboard.writeText(txt).then(done, ()=>showJSON(txt)); }
+      catch(e){ showJSON(txt); }
+      break;
+    }
+    case 'import': {
+      const i = document.createElement('input'); i.type='file'; i.accept='application/json';
+      i.onchange = () => { const f = i.files[0]; if(!f) return;
+        const r = new FileReader();
+        r.onload = () => { try { const o = JSON.parse(r.result); if(!o.hosts) throw 0;
+            S = Object.assign(structuredClone(DEFAULTS), o); save(); go('settings'); renderKeyboard(); toast('Profile imported');
+          } catch(e){ toast('Unknown keysym: invalid profile'); } };
+        r.readAsText(f); };
+      i.click(); break;
+    }
+    case 'factory':
+      confirmDo('Reset every profile, sequence and binding?', () => {
+        S = structuredClone(DEFAULTS); save(); renderKeyboard(); go('settings'); toast('Factory reset complete');
+      });
+      break;
+
+    case 'modal-close': closeModal(); break;
+    case 'modal-save': { const ok = modalSave ? modalSave(modalValues()) : true; if(ok !== false) closeModal(); break; }
+  }
+});
+
+$('#snip-search').addEventListener('input', e => { snipFilter = e.target.value; renderSnips(); });
+$('#btn-kbd').addEventListener('click', () => {
+  if(view !== 'term'){ go('term'); return; }
+  const k = $('#keyboard'); k.hidden = !k.hidden;
+});
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+
+/* physical keyboard for desktop testing */
+document.addEventListener('keydown', e => {
+  if(view !== 'term' || $('#modal').hidden === false) return;
+  if(e.target.matches('input,select,textarea')) return;
+  if(e.key === 'Enter'){ e.preventDefault(); run(line); }
+  else if(e.key === 'Backspace'){ e.preventDefault(); line = line.slice(0,-1); renderTerm(); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); if(histPtr>0){ histPtr--; line = hist[histPtr]; renderTerm(); } }
+  else if(e.key === 'ArrowDown'){ e.preventDefault(); if(histPtr<hist.length-1){ histPtr++; line = hist[histPtr]; } else { histPtr=hist.length; line=''; } renderTerm(); }
+  else if(e.key.length === 1 && !e.metaKey){ if(e.ctrlKey){ e.preventDefault(); ctrl = true; type(e.key); } else { line += e.key; renderTerm(); } }
+});
+
+/* ============================ BOOT ============================ */
+out('Keygrid 2.0 — terminal IME. Type `help` for built-ins.', 'text-on-surface-variant');
+out('Last login: ' + new Date().toUTCString(), 'text-on-surface-variant');
+renderKeyboard(); renderNav(); go('term'); renderTerm();
+</script>
+</body></html>

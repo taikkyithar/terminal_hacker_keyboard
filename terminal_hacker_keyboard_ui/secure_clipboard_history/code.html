@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Clipboard History — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header, Security Policy & Entries -->
+    <div class="flex flex-col flex-1">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to terminal" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Clipboard History</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · SECRET MASKING</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="wipe-all-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:border-primary">
+          <span data-design-text-token="label-lg">Wipe all</span>
+        </button>
+      </header>
+
+      <!-- Security Controls & Filter Strip -->
+      <section aria-label="Clipboard security policy" class="p-gutter-lg border-b border-outline-variant bg-surface-container-lowest flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Auto-mask secrets</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Detect tokens, keys &amp; passwords</span>
+          </div>
+          <button id="toggle-mask-btn" type="button" aria-pressed="true" class="px-gutter-md py-gutter-xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm border border-inverse-surface rounded-none">
+            <span data-design-text-token="mono-sm">ON</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SECRET TTL</span>
+          <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest">
+            <button type="button" data-ttl="60s" class="ttl-tab py-gutter-2xs px-gutter-sm border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">60S</span>
+            </button>
+            <button type="button" data-ttl="5m" class="ttl-tab py-gutter-2xs px-gutter-sm border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">5M</span>
+            </button>
+            <button type="button" data-ttl="off" class="ttl-tab py-gutter-2xs px-gutter-sm bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest" role="tablist" aria-label="Clipboard filter">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="clip-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm text-center">
+            <span data-design-text-token="mono-sm">ALL (4)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="cmd" class="clip-tab py-gutter-xs px-gutter-xs border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center hover:text-on-surface">
+            <span data-design-text-token="mono-sm">COMMANDS</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="secret" class="clip-tab py-gutter-xs px-gutter-xs bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm text-center hover:text-on-surface">
+            <span data-design-text-token="mono-sm">SECRETS</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Clipboard Entries -->
+      <main class="flex-1 flex flex-col gap-gutter-sm p-gutter-lg" id="clip-list">
+
+        <!-- Entry 1: Secret (Masked) -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="secret" class="clip-card bg-surface-container-low border border-error rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-error-container text-on-error-container font-mono text-mono-sm">SECRET</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">GITHUB PAT</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error tabular-nums">EXP 42s</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <p class="clip-value font-mono text-mono-sm text-on-surface break-all" data-masked="ghp_••••••••••••••••••••4x9Q" data-plain="ghp_9kLmN8pQrStUvWxYz2aB4x9Q" data-design-text-token="mono-sm">ghp_••••••••••••••••••••4x9Q</p>
+            <button type="button" class="reveal-btn shrink-0 px-gutter-xs py-gutter-2xs bg-surface-container text-on-surface-variant font-mono text-mono-sm border border-outline-variant hover:text-on-surface">
+              <span data-design-text-token="mono-sm">REVEAL</span>
+            </button>
+          </div>
+          <footer class="flex items-center justify-end gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="wipe-item-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="label-lg">Wipe</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-paste="ghp_••••••••••••••••••••4x9Q" class="paste-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+              <span data-design-text-token="label-lg">Paste</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Entry 2: Command -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="cmd" class="clip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm border border-outline-variant">CMD</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2m ago</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all">ssh -i ~/.ssh/prod_ed25519 ops@198.51.100.24</p>
+          </div>
+          <footer class="flex items-center justify-end gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="wipe-item-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="label-lg">Wipe</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-paste="ssh -i ~/.ssh/prod_ed25519 ops@198.51.100.24" class="paste-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+              <span data-design-text-token="label-lg">Paste</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Entry 3: Secret (Bearer Token) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="secret" class="clip-card bg-surface-container-low border border-error rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-error-container text-on-error-container font-mono text-mono-sm">TOKEN</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">JWT BEARER</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-error tabular-nums">EXP 18s</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <p class="clip-value font-mono text-mono-sm text-on-surface break-all" data-masked="Bearer eyJhbGci••••••••••••9zK" data-plain="Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX9zK" data-design-text-token="mono-sm">Bearer eyJhbGci••••••••••••9zK</p>
+            <button type="button" class="reveal-btn shrink-0 px-gutter-xs py-gutter-2xs bg-surface-container text-on-surface-variant font-mono text-mono-sm border border-outline-variant hover:text-on-surface">
+              <span data-design-text-token="mono-sm">REVEAL</span>
+            </button>
+          </div>
+          <footer class="flex items-center justify-end gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="wipe-item-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="label-lg">Wipe</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-paste="Bearer eyJhbGci••••••••••••9zK" class="paste-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+              <span data-design-text-token="label-lg">Paste</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Entry 4: Pinned Command -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="cmd" class="clip-card bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <span data-design-text-token="mono-sm" class="px-gutter-xs py-gutter-2xs bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">PINNED</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14m ago</span>
+          </header>
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface break-all text-balance">kubectl logs -f deploy/api-gw -n prod --tail=50</p>
+          </div>
+          <footer class="flex items-center justify-end gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="wipe-item-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-surface-container-high text-on-surface font-body text-label-lg rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="label-lg">Wipe</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-paste="kubectl logs -f deploy/api-gw -n prod --tail=50" class="paste-btn inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary hover:opacity-85">
+              <span data-design-text-token="label-lg">Paste</span>
+            </button>
+          </footer>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Anchored Bottom Paste Preview Bar -->
+    <section aria-label="Active paste target" class="bg-surface-container-lowest border-t border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">ACTIVE SESSION · PROD-BASTION-01</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SECURE PASTE</span>
+      </div>
+      <div class="bg-surface border border-outline-variant p-gutter-sm font-mono text-mono-sm text-on-surface flex items-center gap-gutter-xs overflow-x-auto">
+        <span data-design-text-token="mono-sm" class="text-on-surface-variant shrink-0">root@bastion:~#</span>
+        <span id="pasted-preview" data-design-text-token="mono-sm" class="text-on-surface">Tap Paste on any clipboard item...</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const clipList = document.getElementById('clip-list');
+      const pastedPreview = document.getElementById('pasted-preview');
+      const maskToggle = document.getElementById('toggle-mask-btn');
+
+      document.querySelectorAll('.clip-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.clip-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          const f = tab.dataset.filter;
+          clipList.querySelectorAll('.clip-card').forEach((card) => {
+            const show = f === 'all' || card.dataset.kind === f;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      document.querySelectorAll('.ttl-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.ttl-tab').forEach((t) => {
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+        });
+      });
+
+      maskToggle.addEventListener('click', () => {
+        const isOn = maskToggle.getAttribute('aria-pressed') === 'true';
+        maskToggle.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+        const span = maskToggle.querySelector('span');
+        span.textContent = isOn ? 'OFF' : 'ON';
+        maskToggle.classList.toggle('bg-inverse-surface', !isOn);
+        maskToggle.classList.toggle('text-inverse-on-surface', !isOn);
+        maskToggle.classList.toggle('border-inverse-surface', !isOn);
+        maskToggle.classList.toggle('bg-surface-container', isOn);
+        maskToggle.classList.toggle('text-on-surface-variant', isOn);
+        maskToggle.classList.toggle('border-outline-variant', isOn);
+      });
+
+      clipList.addEventListener('click', (e) => {
+        const rev = e.target.closest('.reveal-btn');
+        if (rev) {
+          const valEl = rev.parentElement.querySelector('.clip-value');
+          const sp = rev.querySelector('span');
+          const showingPlain = sp.textContent === 'HIDE';
+          valEl.textContent = showingPlain ? valEl.dataset.masked : valEl.dataset.plain;
+          sp.textContent = showingPlain ? 'REVEAL' : 'HIDE';
+          return;
+        }
+        const wipe = e.target.closest('.wipe-item-btn');
+        if (wipe) {
+          const card = wipe.closest('.clip-card');
+          if (card) card.remove();
+          return;
+        }
+        const paste = e.target.closest('.paste-btn');
+        if (paste) {
+          pastedPreview.textContent = paste.dataset.paste || '';
+          const sp = paste.querySelector('span');
+          if (sp) {
+            sp.textContent = 'Pasted';
+            setTimeout(() => { sp.textContent = 'Paste'; }, 1000);
+          }
+        }
+      });
+
+      document.getElementById('wipe-all-btn').addEventListener('click', () => {
+        clipList.innerHTML = '<div class="border border-outline-variant p-gutter-lg text-center"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">CLIPBOARD BUFFER WIPED</span></div>';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyboard Theme Studio — Keygrid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E5E2E2',
+        'on-primary': '#141314',
+        'primary-container': '#303037',
+        'on-primary-container': '#E3E1EA',
+        'secondary': '#C8C5C9',
+        'on-secondary': '#1B1B1E',
+        'secondary-container': '#2A2A2A',
+        'on-secondary-container': '#E5E2E2',
+        'background': '#141314',
+        'on-background': '#E5E2E2',
+        'surface': '#141314',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1C1B1C',
+        'surface-container': '#201F20',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353435',
+        'on-surface': '#E5E2E2',
+        'on-surface-variant': '#919095',
+        'outline': '#77767C',
+        'outline-variant': '#47464B',
+        'inverse-surface': '#E5E2E2',
+        'inverse-on-surface': '#141314',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-tap': '80ms',
+        'panel-switch': '150ms',
+      },
+      transitionDelay: {
+        'key-tap': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-tap': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between border-x border-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Controls -->
+    <div class="flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to settings" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-low text-on-surface rounded-none border border-outline-variant transition-colors duration-key-tap ease-key-tap hover:bg-surface-container-high hover:border-primary focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Keyboard Theme</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEYGRID IME · WALLPAPER &amp; KEYS</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="save-kbd-theme-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-primary text-on-primary font-body text-label-lg rounded-none border border-primary transition-colors duration-key-tap ease-key-tap hover:opacity-85 active:opacity-75 focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+          <span id="save-kbd-theme-label" data-design-text-token="label-lg">Save</span>
+        </button>
+      </header>
+
+      <!-- Custom Theme Presets -->
+      <nav aria-label="Keyboard theme presets" class="grid grid-cols-4 border-b border-outline-variant bg-surface-container-lowest">
+        <button type="button" data-preset="carbon" class="kbd-preset-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm transition-colors duration-key-tap">
+          <span data-design-text-token="mono-sm">CARBON</span>
+        </button>
+        <button type="button" data-preset="stealth" class="kbd-preset-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">STEALTH</span>
+        </button>
+        <button type="button" data-preset="wireframe" class="kbd-preset-tab py-gutter-sm px-gutter-xs text-center border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">WIRE</span>
+        </button>
+        <button type="button" data-preset="contrast" class="kbd-preset-tab py-gutter-sm px-gutter-xs text-center bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm transition-colors duration-key-tap hover:text-on-surface">
+          <span data-design-text-token="mono-sm">INVERT</span>
+        </button>
+      </nav>
+
+      <!-- Main Customizer Controls -->
+      <main class="flex flex-col gap-gutter-md p-gutter-lg">
+
+        <!-- 1. Background Wallpaper Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Background Wallpaper</h2>
+            <button id="upload-wall-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-2xs bg-surface-container-high text-on-surface font-mono text-mono-sm rounded-none border border-outline-variant hover:border-primary">
+              <span data-design-text-token="mono-sm">CUSTOM +</span>
+            </button>
+          </header>
+
+          <!-- Wallpaper Thumbnail Grid -->
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button type="button" data-wall="none" class="wall-opt flex flex-col gap-gutter-2xs text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+              <div class="wall-thumb w-full h-12 bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">NONE</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SOLID</span>
+            </button>
+
+            <button type="button" data-wall="../../images/wallpaper_topo_grid.jpg" class="wall-opt flex flex-col gap-gutter-2xs text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+              <div class="wall-thumb w-full h-12 border border-primary overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAZ3230AP5frk-EptyobHvUEWf6RCH9bG5Z3B1xkkDTXLq6RmXXbx4N82PTjkqiG0R62x3UStfVWl0PnLOBBAjcZaPj_8l1vLj2CStokyMwHxVfLUN5R2n7D1LSzT875OjToQnDp06xg8yH1Iv-eSdVw1N0Wf5QMVVJLkyDxYRpWbuPC_RFoSrOTMDiu1ElfbAt80QCGZJ_hjHXqBy3vGcD7dM-erLN0sIkaGy6pArWRfUFzeRs_3yEFmaAfs" alt="Topographic contour grid wallpaper" class="w-full h-full object-cover">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface uppercase">TOPO</span>
+            </button>
+
+            <button type="button" data-wall="../../images/wallpaper_pcb_trace.jpg" class="wall-opt flex flex-col gap-gutter-2xs text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+              <div class="wall-thumb w-full h-12 border border-outline-variant overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtpAWjp6tly4Y240AGPdXgsPFQGYgZpKosWUuQi8EdhB7f6CVWRRtPrEP5FJfk1gV7s2l6nsDYqhU4KATRhIYTGMaM4a7wy0VIfh4ixbOEytTo4fS35i5OpW4ZPWJlUiSybZI2o808zcirxX4Ptri7t0l7qr9yNghlgGaE4Co03BDKuCOz4jRfveB9LulYM41NKDbuv9nWCzb8eFRHCvwwU6C56CUCHH5ZFAf57RZGmmWVQj5-2U3DTdUUVh4m" alt="Printed circuit trace wallpaper" class="w-full h-full object-cover">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">PCB</span>
+            </button>
+
+            <button type="button" data-wall="../../images/wallpaper_brushed_metal.jpg" class="wall-opt flex flex-col gap-gutter-2xs text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+              <div class="wall-thumb w-full h-12 border border-outline-variant overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhSRj4loQ04zoBeupJSj0yUQxQkRW7AIcQ0yZXdSsFM37UJ2t6QqioZKpwTKb2Fd9vQwCipOOZE5iFGLEj9pIldTfWl6tN_wfObGucxZvIKtdF2WJgCkHLNKI4iz1w_C96B3EAeAv86rpP6NPpQnIT9kvfFBe-qtJVqfQBxfgn3z89BkmFS6rWzmK0HYvh7pD9B_oSK5NrLmtimoBzc8biWUqxsdsaRu-LiIQoMVZFH-ugHWM4gaL5bHdHvB2pIS1a6Q" alt="Brushed metal surface wallpaper" class="w-full h-full object-cover">
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">METAL</span>
+            </button>
+          </div>
+
+          <!-- Wallpaper Dimming Scrim -->
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">BACKDROP DIM</span>
+            <div class="grid grid-cols-3 border border-outline-variant bg-surface-container-lowest">
+              <button type="button" data-dim="opacity-20" class="dim-tab py-gutter-2xs px-gutter-sm border-r border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm">
+                <span data-design-text-token="mono-sm">20%</span>
+              </button>
+              <button type="button" data-dim="opacity-50" class="dim-tab py-gutter-2xs px-gutter-sm border-r border-outline-variant bg-inverse-surface text-inverse-on-surface font-mono text-mono-sm">
+                <span data-design-text-token="mono-sm">50%</span>
+              </button>
+              <button type="button" data-dim="opacity-80" class="dim-tab py-gutter-2xs px-gutter-sm bg-surface-container-lowest text-on-surface-variant font-mono text-mono-sm">
+                <span data-design-text-token="mono-sm">80%</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Keycap Fill & Border Color Card -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container-low border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Key &amp; Border Colors</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SWATCHES</span>
+          </header>
+
+          <!-- Keycap Fill Color -->
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">KEY FILL</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" aria-label="Transparent key fill" data-fill="bg-transparent" data-text="text-on-surface" class="js-fill-opt w-7 h-7 bg-surface-container-lowest border border-outline-variant rounded-none flex items-center justify-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">/</span>
+              </button>
+              <button type="button" aria-label="Deep carbon key fill" data-fill="bg-surface-container-low" data-text="text-on-surface" class="js-fill-opt w-7 h-7 bg-surface-container-low border border-outline-variant rounded-none"></button>
+              <button type="button" aria-label="Slate key fill" data-fill="bg-surface-container-high" data-text="text-on-surface" class="js-fill-opt w-7 h-7 bg-surface-container-high border-2 border-primary rounded-none"></button>
+              <button type="button" aria-label="Elevated grey key fill" data-fill="bg-surface-container-highest" data-text="text-on-surface" class="js-fill-opt w-7 h-7 bg-surface-container-highest border border-outline-variant rounded-none"></button>
+              <button type="button" aria-label="Inverted white key fill" data-fill="bg-inverse-surface" data-text="text-inverse-on-surface" class="js-fill-opt w-7 h-7 bg-inverse-surface border border-outline-variant rounded-none"></button>
+            </div>
+          </div>
+
+          <!-- Keycap Border Color -->
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">BORDER COLOR</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" aria-label="No border" data-border="border-transparent" class="js-border-opt w-7 h-7 bg-surface-container-lowest border border-outline-variant rounded-none flex items-center justify-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">0</span>
+              </button>
+              <button type="button" aria-label="Hairline slate border" data-border="border-outline-variant" class="js-border-opt w-7 h-7 bg-surface-container border-2 border-primary rounded-none flex items-center justify-center">
+                <span class="w-3 h-3 border border-outline-variant block"></span>
+              </button>
+              <button type="button" aria-label="Mid-grey border" data-border="border-outline" class="js-border-opt w-7 h-7 bg-surface-container border border-outline-variant rounded-none flex items-center justify-center">
+                <span class="w-3 h-3 border border-outline block"></span>
+              </button>
+              <button type="button" aria-label="Crisp white border" data-border="border-primary" class="js-border-opt w-7 h-7 bg-surface-container border border-outline-variant rounded-none flex items-center justify-center">
+                <span class="w-3 h-3 border border-primary block"></span>
+              </button>
+              <button type="button" aria-label="Alert red border" data-border="border-error" class="js-border-opt w-7 h-7 bg-surface-container border border-outline-variant rounded-none flex items-center justify-center">
+                <span class="w-3 h-3 border border-error block"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Live Keyboard Preview with Wallpaper Backdrop -->
+    <section aria-label="Live keyboard theme preview" class="relative overflow-hidden border-t border-outline-variant bg-surface-container-lowest">
+      <!-- Wallpaper Image Layer -->
+      <img id="kbd-wallpaper-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDAZ3230AP5frk-EptyobHvUEWf6RCH9bG5Z3B1xkkDTXLq6RmXXbx4N82PTjkqiG0R62x3UStfVWl0PnLOBBAjcZaPj_8l1vLj2CStokyMwHxVfLUN5R2n7D1LSzT875OjToQnDp06xg8yH1Iv-eSdVw1N0Wf5QMVVJLkyDxYRpWbuPC_RFoSrOTMDiu1ElfbAt80QCGZJ_hjHXqBy3vGcD7dM-erLN0sIkaGy6pArWRfUFzeRs_3yEFmaAfs" alt="Active keyboard wallpaper" class="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none">
+      <!-- Dark Scrim for Contrast -->
+      <div class="relative z-10 flex flex-col">
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs border-b border-outline-variant bg-surface-container-lowest/90">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">LIVE KEYBOARD PREVIEW</span>
+          <span id="theme-summary" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TOPO · HAIRLINE</span>
+        </div>
+
+        <!-- Extra-Key Bar -->
+        <div class="grid grid-cols-7 gap-gutter-xs p-gutter-xs border-b border-outline-variant">
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">ESC</span>
+          </button>
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">TAB</span>
+          </button>
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">CTRL</span>
+          </button>
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">ALT</span>
+          </button>
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="mono-md">|</span>
+          </button>
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none">
+            <span data-design-text-token="mono-md">~</span>
+          </button>
+          <button type="button" class="preview-key h-8 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none">
+            <span data-design-text-token="mono-sm">SPLIT</span>
+          </button>
+        </div>
+
+        <!-- Compact QWERTY Sample Rows -->
+        <div class="flex flex-col gap-gutter-xs p-gutter-xs pb-gutter-sm">
+          <div class="grid grid-cols-10 gap-gutter-xs">
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">q</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">w</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">e</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">r</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">t</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">y</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">u</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">i</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">o</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">p</span></button>
+          </div>
+
+          <div class="grid grid-cols-9 gap-gutter-xs px-gutter-md">
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">a</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">s</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">d</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">f</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">g</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">h</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">j</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">k</span></button>
+            <button type="button" class="preview-key h-10 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">l</span></button>
+          </div>
+
+          <div class="grid grid-cols-10 gap-gutter-xs">
+            <button type="button" class="preview-key col-span-2 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">?123</span></button>
+            <button type="button" class="preview-key col-span-1 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">/</span></button>
+            <button type="button" class="preview-key col-span-4 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">KEYGRID · BASH</span></button>
+            <button type="button" class="preview-key col-span-1 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-md rounded-none"><span data-design-text-token="mono-md">-</span></button>
+            <button type="button" class="preview-key col-span-2 h-9 flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant font-mono text-mono-sm rounded-none"><span data-design-text-token="mono-sm">RET</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const wallImg = document.getElementById('kbd-wallpaper-img');
+      const keys = document.querySelectorAll('.preview-key');
+      const saveBtn = document.getElementById('save-kbd-theme-btn');
+      const saveLabel = document.getElementById('save-kbd-theme-label');
+
+      let currentFill = 'bg-surface-container-high';
+      let currentText = 'text-on-surface';
+      let currentBorder = 'border-outline-variant';
+      let currentDim = 'opacity-50';
+
+      function applyKeyStyle() {
+        keys.forEach((k) => {
+          k.classList.remove(
+            'bg-transparent', 'bg-surface-container-low', 'bg-surface-container-high',
+            'bg-surface-container-highest', 'bg-inverse-surface',
+            'text-on-surface', 'text-inverse-on-surface',
+            'border-transparent', 'border-outline-variant', 'border-outline', 'border-primary', 'border-error'
+          );
+          k.classList.add(currentFill, currentText, currentBorder);
+        });
+      }
+
+      document.querySelectorAll('.wall-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.wall-thumb').forEach((t) => {
+            t.classList.remove('border-primary', 'border-2');
+            t.classList.add('border-outline-variant');
+          });
+          const thumb = btn.querySelector('.wall-thumb');
+          if (thumb) {
+            thumb.classList.remove('border-outline-variant');
+            thumb.classList.add('border-primary');
+          }
+          const src = btn.dataset.wall;
+          if (src === 'none') {
+            wallImg.classList.add('hidden');
+          } else {
+            wallImg.src = src;
+            wallImg.classList.remove('hidden');
+          }
+        });
+      });
+
+      document.querySelectorAll('.dim-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.dim-tab').forEach((t) => {
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          wallImg.classList.remove('opacity-20', 'opacity-50', 'opacity-80');
+          currentDim = tab.dataset.dim;
+          wallImg.classList.add(currentDim);
+        });
+      });
+
+      document.querySelectorAll('.js-fill-opt').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll('.js-fill-opt').forEach((s) => {
+            s.classList.remove('border-2', 'border-primary');
+            s.classList.add('border', 'border-outline-variant');
+          });
+          sw.classList.remove('border', 'border-outline-variant');
+          sw.classList.add('border-2', 'border-primary');
+          currentFill = sw.dataset.fill;
+          currentText = sw.dataset.text;
+          applyKeyStyle();
+        });
+      });
+
+      document.querySelectorAll('.js-border-opt').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll('.js-border-opt').forEach((s) => {
+            s.classList.remove('border-2', 'border-primary');
+            s.classList.add('border', 'border-outline-variant');
+          });
+          sw.classList.remove('border', 'border-outline-variant');
+          sw.classList.add('border-2', 'border-primary');
+          currentBorder = sw.dataset.border;
+          applyKeyStyle();
+        });
+      });
+
+      document.querySelectorAll('.kbd-preset-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.kbd-preset-tab').forEach((t) => {
+            t.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            t.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          tab.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+          tab.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          const p = tab.dataset.preset;
+          if (p === 'stealth') {
+            currentFill = 'bg-surface-container-low'; currentText = 'text-on-surface'; currentBorder = 'border-transparent';
+          } else if (p === 'wireframe') {
+            currentFill = 'bg-transparent'; currentText = 'text-on-surface'; currentBorder = 'border-primary';
+          } else if (p === 'contrast') {
+            currentFill = 'bg-inverse-surface'; currentText = 'text-inverse-on-surface'; currentBorder = 'border-outline-variant';
+          } else {
+            currentFill = 'bg-surface-container-high'; currentText = 'text-on-surface'; currentBorder = 'border-outline-variant';
+          }
+          applyKeyStyle();
+        });
+      });
+
+      saveBtn.addEventListener('click', () => {
+        saveLabel.textContent = 'Saved';
+        setTimeout(() => { saveLabel.textContent = 'Save'; }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>
