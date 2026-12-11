@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kg_background">#141314</color>
+    <color name="kg_surface_lowest">#0E0E0E</color>
+    <color name="kg_surface_low">#1C1B1C</color>
+    <color name="kg_surface">#201F20</color>
+    <color name="kg_surface_high">#2A2A2A</color>
+    <color name="kg_surface_highest">#353435</color>
+    <color name="kg_on_surface">#E5E2E2</color>
+    <color name="kg_on_surface_variant">#919095</color>
+    <color name="kg_outline">#77767C</color>
+    <color name="kg_outline_variant">#47464B</color>
+    <color name="kg_error">#FFB4AB</color>
+</resources>

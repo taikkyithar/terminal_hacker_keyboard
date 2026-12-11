@@ -35,6 +35,14 @@ Each screen under `terminal_hacker_keyboard_ui/<screen>/code.html` also opens on
 | `settings_config_sync/` | Settings and config sync |
 | `usb_otg_serial_console/` | USB-OTG serial console |
 
+## Android app
+
+`android/` holds the native Kotlin implementation of the keyboard itself: an
+`InputMethodService` with a canvas-drawn key grid, plus a Compose app for the
+extra-bar editor, snippet vault, and behaviour settings. See
+[`android/README.md`](android/README.md) for build steps and the terminal key
+semantics (control characters, ESC-prefixed Meta, sticky modifiers).
+
 ## Design system
 
 `terminal_hacker_keyboard_ui/keygrid_design_system.md` is the source of truth for colour, typography, spacing, and component tokens: flat carbon near-black surfaces, crisp light ink, hairline dividers, square corners, inverted white keycaps for active state. No gradients, no shadows, no decorative colour — `error` is the only hue, reserved for destructive actions and invalid keycodes.
